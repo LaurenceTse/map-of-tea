@@ -1,0 +1,4734 @@
+[
+  {
+    "id": "zhejiang-01",
+    "name": "西湖龙井",
+    "provinceId": "zhejiang",
+    "province": "浙江",
+    "recognitionRegion": "浙江 · 杭州西湖",
+    "regionPath": [
+      "浙江",
+      "杭州西湖",
+      "西湖风景名胜区及周边法定产区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "豆香/栗香、鲜爽，是扁炒青的基础坐标",
+    "boundary": "“龙井茶”与“西湖龙井”保护范围不同",
+    "brands": [
+      "狮峰牌（沁字系列）",
+      "贡牌（AAA/小观印）",
+      "西湖牌",
+      "卢正浩"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 800,
+    "priceMax": 3000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://ctma.oss-cn-beijing.aliyuncs.com/uploads/file/20210629/1624945279514229.pdf\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "zhejiang-02",
+    "name": "大佛龙井",
+    "provinceId": "zhejiang",
+    "province": "浙江",
+    "recognitionRegion": "浙江 · 绍兴—新昌",
+    "regionPath": [
+      "浙江",
+      "绍兴—新昌",
+      "新昌县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "同属龙井型，可用来比较西湖之外的性价比",
+    "boundary": "不应冒称西湖龙井",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "zhejiang-03",
+    "name": "安吉白茶",
+    "provinceId": "zhejiang",
+    "province": "浙江",
+    "recognitionRegion": "浙江 · 湖州安吉",
+    "regionPath": [
+      "浙江",
+      "湖州安吉",
+      "安吉县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "氨基酸感突出、鲜甜；认识“白叶绿茶”",
+    "boundary": "名字有白茶，但工艺归绿茶",
+    "brands": [
+      "极白",
+      "宋茗",
+      "芳羽"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 500,
+    "priceMax": 1800,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "zhejiang-04",
+    "name": "径山茶",
+    "provinceId": "zhejiang",
+    "province": "浙江",
+    "recognitionRegion": "浙江 · 杭州余杭",
+    "regionPath": [
+      "浙江",
+      "杭州余杭",
+      "径山镇及周边"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "清鲜柔和，适合作为杭州茶的另一条线",
+    "boundary": "与径山茶宴文化相关",
+    "brands": [
+      "九宇·径山茶"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://ctma.oss-cn-beijing.aliyuncs.com/uploads/file/20210512/1620803573531528.pdf\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "zhejiang-05",
+    "name": "开化龙顶",
+    "provinceId": "zhejiang",
+    "province": "浙江",
+    "recognitionRegion": "浙江 · 衢州开化",
+    "regionPath": [
+      "浙江",
+      "衢州开化",
+      "开化县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "高山清香、芽毫感，知名度低于品质存在感",
+    "boundary": "关注本地群体种与采摘标准",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "zhejiang-06",
+    "name": "惠明茶",
+    "provinceId": "zhejiang",
+    "province": "浙江",
+    "recognitionRegion": "浙江 · 丽水景宁",
+    "regionPath": [
+      "浙江",
+      "丽水景宁",
+      "景宁畲族自治县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "兰花/栗香方向，历史名茶但市场声量有限",
+    "boundary": "同名产品品质跨度较大",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "zhejiang-07",
+    "name": "松阳香茶",
+    "provinceId": "zhejiang",
+    "province": "浙江",
+    "recognitionRegion": "浙江 · 丽水松阳",
+    "regionPath": [
+      "浙江",
+      "丽水松阳",
+      "松阳县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域/流通型品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "香气直给、价格常较友好，适合做口粮茶对照",
+    "boundary": "是产品风格与产区品牌的结合",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "zhejiang-08",
+    "name": "平水日铸茶",
+    "provinceId": "zhejiang",
+    "province": "浙江",
+    "recognitionRegion": "浙江 · 绍兴平水",
+    "regionPath": [
+      "浙江",
+      "绍兴平水",
+      "越城区平水一带"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "历史产区茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "炒青体系中的老茶名，适合补历史线",
+    "boundary": "与大宗平水珠茶不是同一产品概念",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "zhejiang-09",
+    "name": "九曲红梅",
+    "provinceId": "zhejiang",
+    "province": "浙江",
+    "recognitionRegion": "浙江 · 杭州西部",
+    "regionPath": [
+      "浙江",
+      "杭州西部",
+      "双浦等传统产区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "地方名茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "浙江少见的传统工夫红茶，甜香柔润",
+    "boundary": "产量与品牌化程度不及龙井",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "anhui-01",
+    "name": "黄山毛峰",
+    "provinceId": "anhui",
+    "province": "安徽",
+    "recognitionRegion": "安徽 · 黄山",
+    "regionPath": [
+      "安徽",
+      "黄山",
+      "黄山区/徽州区/歙县等"
+    ],
+    "majorTeaArea": "江南/江北过渡",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "兰香、鲜醇，是皖南烘青的核心坐标",
+    "boundary": "核心传统产区与扩展保护区需区分",
+    "brands": [
+      "谢裕大",
+      "汪满田",
+      "天方"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 300,
+    "priceMax": 1200,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.xieyudatea.com/index.php/category/jj.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "anhui-02",
+    "name": "祁门红茶",
+    "provinceId": "anhui",
+    "province": "安徽",
+    "recognitionRegion": "安徽 · 黄山祁门",
+    "regionPath": [
+      "安徽",
+      "黄山祁门",
+      "祁门县及周边保护区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "花果蜜香与“祁门香”，工夫红茶基准",
+    "boundary": "“祁红”含多个等级与产品形态",
+    "brands": [
+      "天之红",
+      "祥源茶",
+      "润思"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.xiuning.gov.cn/group1/M00/2A/1D/wKiM92LPekGAVj3VACJ10Cx3PXQ369.pdf\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "anhui-03",
+    "name": "太平猴魁",
+    "provinceId": "anhui",
+    "province": "安徽",
+    "recognitionRegion": "安徽 · 黄山太平",
+    "regionPath": [
+      "安徽",
+      "黄山太平",
+      "黄山区新明等"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域名茶",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "大叶扁形、兰香清鲜，外形辨识度高",
+    "boundary": "核心产区猴坑等溢价很高",
+    "brands": [
+      "猴坑",
+      "六百里",
+      "谢裕大"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 600,
+    "priceMax": 2500,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.xiuning.gov.cn/group1/M00/2A/1D/wKiM92LPekGAVj3VACJ10Cx3PXQ369.pdf\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "anhui-04",
+    "name": "六安瓜片",
+    "provinceId": "anhui",
+    "province": "安徽",
+    "recognitionRegion": "安徽 · 六安大别山",
+    "regionPath": [
+      "安徽",
+      "六安大别山",
+      "金寨/裕安/霍山等"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "唯一突出单片叶形态的名绿茶，滋味较厚",
+    "boundary": "不同山场与火工差异明显",
+    "brands": [
+      "徽六",
+      "一笑堂",
+      "谢裕大"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 300,
+    "priceMax": 1200,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://ctma.oss-cn-beijing.aliyuncs.com/uploads/file/20210629/1624945279514229.pdf\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "anhui-05",
+    "name": "霍山黄芽",
+    "provinceId": "anhui",
+    "province": "安徽",
+    "recognitionRegion": "安徽 · 六安霍山",
+    "regionPath": [
+      "安徽",
+      "六安霍山",
+      "霍山县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "黄茶",
+    "categoryOriginal": "黄茶",
+    "level": "县域名茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "闷黄程度轻、鲜醇带熟甜，可认识黄茶边界",
+    "boundary": "市场上常有偏绿茶化制法",
+    "brands": [
+      "抱儿钟秀",
+      "汉唐清茗"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 350,
+    "priceMax": 1300,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.aticoc.com/ADisplayOfFamousProducts/list.aspx\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "anhui-06",
+    "name": "岳西翠兰",
+    "provinceId": "anhui",
+    "province": "安徽",
+    "recognitionRegion": "安徽 · 安庆岳西",
+    "regionPath": [
+      "安徽",
+      "安庆岳西",
+      "岳西县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "兰花香与鲜爽，常有不错性价比",
+    "boundary": "大别山高山茶，可与六安系对照",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "anhui-07",
+    "name": "舒城小兰花",
+    "provinceId": "anhui",
+    "province": "安徽",
+    "recognitionRegion": "安徽 · 六安舒城",
+    "regionPath": [
+      "安徽",
+      "六安舒城",
+      "舒城县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "兰香、栗香并见，典型大别山地方茶",
+    "boundary": "地方认知较强，全国曝光较少",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "anhui-08",
+    "name": "桐城小花",
+    "provinceId": "anhui",
+    "province": "安徽",
+    "recognitionRegion": "安徽 · 安庆桐城",
+    "regionPath": [
+      "安徽",
+      "安庆桐城",
+      "桐城市"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "清香鲜醇，适合扩展皖西南绿茶地图",
+    "boundary": "注意与企业商品名区分",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "anhui-09",
+    "name": "涌溪火青",
+    "provinceId": "anhui",
+    "province": "安徽",
+    "recognitionRegion": "安徽 · 宣城泾县",
+    "regionPath": [
+      "安徽",
+      "宣城泾县",
+      "泾县榔桥等"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "历史名茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "珠形炒青、火香与醇厚感，风格独特",
+    "boundary": "小产区，工艺差异对品质影响大",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangsu-01",
+    "name": "洞庭山碧螺春",
+    "provinceId": "jiangsu",
+    "province": "江苏",
+    "recognitionRegion": "江苏 · 苏州太湖洞庭山",
+    "regionPath": [
+      "江苏",
+      "苏州太湖洞庭山",
+      "吴中区东山/西山"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "花果香、毫香、鲜甜，果茶间作风土明显",
+    "boundary": "必须区分洞庭山原产与外地产碧螺春型茶",
+    "brands": [
+      "三万昌",
+      "碧螺牌",
+      "咏萌"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 800,
+    "priceMax": 3000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangsu-02",
+    "name": "南京雨花茶",
+    "provinceId": "jiangsu",
+    "province": "江苏",
+    "recognitionRegion": "江苏 · 南京丘陵",
+    "regionPath": [
+      "江苏",
+      "南京丘陵",
+      "南京市域传统产区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "城市名茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "针形、清香鲜爽，是苏茶城市名片",
+    "boundary": "城市品牌，具体原料基地需核验",
+    "brands": [
+      "钟山牌"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangsu-03",
+    "name": "金坛雀舌",
+    "provinceId": "jiangsu",
+    "province": "江苏",
+    "recognitionRegion": "江苏 · 常州金坛",
+    "regionPath": [
+      "江苏",
+      "常州金坛",
+      "金坛区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "芽形秀、鲜爽度好，商业溢价通常较温和",
+    "boundary": "同类“雀舌”很多，认准产地",
+    "brands": [
+      "鑫品",
+      "方麓"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangsu-04",
+    "name": "阳羡雪芽",
+    "provinceId": "jiangsu",
+    "province": "江苏",
+    "recognitionRegion": "江苏 · 无锡宜兴",
+    "regionPath": [
+      "江苏",
+      "无锡宜兴",
+      "宜兴南部山区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "历史产区茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "清鲜带栗香，连接唐代阳羡贡茶历史",
+    "boundary": "“阳羡茶”是产区概念，雪芽是现代名优产品",
+    "brands": [
+      "乾红"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangsu-05",
+    "name": "天目湖白茶",
+    "provinceId": "jiangsu",
+    "province": "江苏",
+    "recognitionRegion": "江苏 · 常州溧阳",
+    "regionPath": [
+      "江苏",
+      "常州溧阳",
+      "溧阳市天目湖周边"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "鲜甜、氨基酸感明显，适合对比安吉白茶",
+    "boundary": "名字有白茶，工艺归绿茶",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangsu-06",
+    "name": "金山翠芽",
+    "provinceId": "jiangsu",
+    "province": "江苏",
+    "recognitionRegion": "江苏 · 镇江丘陵",
+    "regionPath": [
+      "江苏",
+      "镇江丘陵",
+      "镇江市"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "地方名茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "清香鲜醇，属于常被忽略的苏南茶",
+    "boundary": "具体企业与原料基地需看标识",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangxi-01",
+    "name": "浮梁红茶",
+    "provinceId": "jiangxi",
+    "province": "江西",
+    "recognitionRegion": "江西 · 景德镇浮梁",
+    "regionPath": [
+      "江西",
+      "景德镇浮梁",
+      "浮梁县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "高香工夫红茶，甜香与醇厚兼具",
+    "boundary": "浮梁茶还包含绿茶；购买时看清工艺",
+    "brands": [
+      "浮瑶仙芝"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 180,
+    "priceMax": 700,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "https://www.fuliang.gov.cn/zjfl/mlfl/t1092618.shtml"
+    ],
+    "commercialSourceUrls": [
+      "https://www.fuliang.gov.cn/zjfl/mlfl/t1092618.shtml\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangxi-02",
+    "name": "遂川狗牯脑",
+    "provinceId": "jiangxi",
+    "province": "江西",
+    "recognitionRegion": "江西 · 吉安遂川",
+    "regionPath": [
+      "江西",
+      "吉安遂川",
+      "汤湖镇狗牯脑山及保护区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "嫩栗香、甘醇耐泡，本地群体种很有价值",
+    "boundary": "核心产区与本地群体种更能体现个性",
+    "brands": [
+      "狗牯脑牌"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 300,
+    "priceMax": 1200,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://jiangxi.jxnews.com.cn/system/2025/05/08/020864837.shtml"
+    ],
+    "commercialSourceUrls": [
+      "https://www.cnipa.gov.cn/module/download/downfile.jsp?classid=0&filename=4e7b10fcdeb3432f9d23eef250a82ed9.pdf&showname=2024-3.pdf\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangxi-03",
+    "name": "宁红工夫",
+    "provinceId": "jiangxi",
+    "province": "江西",
+    "recognitionRegion": "江西 · 九江修水",
+    "regionPath": [
+      "江西",
+      "九江修水",
+      "修水县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "历史红茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "香高持久、滋味浓醇，是老牌工夫红茶",
+    "boundary": "宁红是产区工夫红茶，不等于某单一企业",
+    "brands": [
+      "宁红牌",
+      "漫江红"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 180,
+    "priceMax": 700,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "https://zhuanti.mct.gov.cn/xczgshsh2023/cxyh/detail_cha/3852.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanti.mct.gov.cn/xczgshsh2023/cxyh/detail_cha/3852.html\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangxi-04",
+    "name": "婺源绿茶",
+    "provinceId": "jiangxi",
+    "province": "江西",
+    "recognitionRegion": "江西 · 上饶婺源",
+    "regionPath": [
+      "江西",
+      "上饶婺源",
+      "婺源县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "滋味厚、耐泡，适合找本地群体种口粮茶",
+    "boundary": "是区域总品牌，并非单一造型或单一工艺",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://zhuanti.mct.gov.cn/xczgshsh2023/cxyh/detail_cha/3852.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangxi-05",
+    "name": "庐山云雾茶",
+    "provinceId": "jiangxi",
+    "province": "江西",
+    "recognitionRegion": "江西 · 九江庐山",
+    "regionPath": [
+      "江西",
+      "九江庐山",
+      "庐山高海拔茶园"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "名山茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "兰香、鲜爽与高山感，历史名气高于当下商业声量",
+    "boundary": "海拔与具体园区差异很大",
+    "brands": [
+      "公和厚"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://zhuanti.mct.gov.cn/xczgshsh2023/cxyh/detail_cha/3852.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanti.mct.gov.cn/xczgshsh2023/cxyh/detail_cha/3852.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangxi-06",
+    "name": "双井绿",
+    "provinceId": "jiangxi",
+    "province": "江西",
+    "recognitionRegion": "江西 · 九江修水",
+    "regionPath": [
+      "江西",
+      "九江修水",
+      "杭口乡双井村一带"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "历史名茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "鲜醇清雅，宋代名茶线索很强",
+    "boundary": "产量小，商品标准化程度有限",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangxi-07",
+    "name": "上饶白眉",
+    "provinceId": "jiangxi",
+    "province": "江西",
+    "recognitionRegion": "江西 · 上饶",
+    "regionPath": [
+      "江西",
+      "上饶",
+      "上饶县域传统产区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "地方名茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "芽毫显、鲜爽，适合补赣东北绿茶谱系",
+    "boundary": "市场能见度较低，优先找产地可靠样品",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "jiangxi-08",
+    "name": "铅山河红茶",
+    "provinceId": "jiangxi",
+    "province": "江西",
+    "recognitionRegion": "江西 · 上饶铅山",
+    "regionPath": [
+      "江西",
+      "上饶铅山",
+      "铅山县河口一带"
+    ],
+    "majorTeaArea": "江南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "历史红茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "传统外销红茶线索，适合与祁红/宁红横评",
+    "boundary": "复兴型品类，批次差异可能较大",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hubei-01",
+    "name": "恩施玉露",
+    "provinceId": "hubei",
+    "province": "湖北",
+    "recognitionRegion": "湖北 · 恩施",
+    "regionPath": [
+      "湖北",
+      "恩施",
+      "恩施市"
+    ],
+    "majorTeaArea": "江北/江南过渡",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶（蒸青）",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "蒸青清鲜、海苔/豆香方向，是工艺型坐标",
+    "boundary": "中国少见的传统蒸青名茶",
+    "brands": [
+      "润邦（芭蕉）",
+      "蓝焙",
+      "立早"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 400,
+    "priceMax": 1600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://nyt.hubei.gov.cn/bmdt/yw/ywdt/tzzyglc/202207/t20220704_4204988.shtml\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hubei-02",
+    "name": "利川红",
+    "provinceId": "hubei",
+    "province": "湖北",
+    "recognitionRegion": "湖北 · 恩施利川",
+    "regionPath": [
+      "湖北",
+      "恩施利川",
+      "利川市"
+    ],
+    "majorTeaArea": "江北/江南过渡",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "花果甜香、汤感柔和，近年区域品牌成长快",
+    "boundary": "关注冷后浑与本地品种表达",
+    "brands": [
+      "星斗山·利川红"
+    ],
+    "brandRole": "区域标杆",
+    "priceMin": 200,
+    "priceMax": 750,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.xds-tea.com/about.html\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hubei-03",
+    "name": "宜红工夫",
+    "provinceId": "hubei",
+    "province": "湖北",
+    "recognitionRegion": "湖北 · 宜昌—恩施",
+    "regionPath": [
+      "湖北",
+      "宜昌—恩施",
+      "鄂西多县"
+    ],
+    "majorTeaArea": "江北/江南过渡",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "跨县产区茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "浓醇甜香，传统工夫红茶重要一支",
+    "boundary": "历史产区跨湖北宜昌/恩施并延及湘西部分地区",
+    "brands": [
+      "宜红牌",
+      "萧氏"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 200,
+    "priceMax": 750,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "https://www.yichagroup.com/contents/5169/649.html"
+    ],
+    "commercialSourceUrls": [
+      "https://yihongchaye.com/index.php?a=about_detail&id=581&m=Index\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hubei-04",
+    "name": "五峰毛尖",
+    "provinceId": "hubei",
+    "province": "湖北",
+    "recognitionRegion": "湖北 · 宜昌五峰",
+    "regionPath": [
+      "湖北",
+      "宜昌五峰",
+      "五峰土家族自治县"
+    ],
+    "majorTeaArea": "江北/江南过渡",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "高山鲜爽、香气高，口粮性价比常不错",
+    "boundary": "五峰也产宜红，注意茶类",
+    "brands": [
+      "采花",
+      "千珠碧"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://nyt.hubei.gov.cn/bmdt/yw/ywdt/tzzyglc/202207/t20220704_4204988.shtml\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hubei-05",
+    "name": "采花毛尖",
+    "provinceId": "hubei",
+    "province": "湖北",
+    "recognitionRegion": "湖北 · 宜昌五峰",
+    "regionPath": [
+      "湖北",
+      "宜昌五峰",
+      "采花乡及周边"
+    ],
+    "majorTeaArea": "江北/江南过渡",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "地方名茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "鲜浓耐泡，典型鄂西高山绿茶",
+    "boundary": "企业品牌与地域茶名有交织",
+    "brands": [
+      "采花"
+    ],
+    "brandRole": "区域标杆",
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://nyt.hubei.gov.cn/bmdt/yw/ywdt/tzzyglc/202207/t20220704_4204988.shtml\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hubei-06",
+    "name": "英山云雾茶",
+    "provinceId": "hubei",
+    "province": "湖北",
+    "recognitionRegion": "湖北 · 黄冈英山",
+    "regionPath": [
+      "湖北",
+      "黄冈英山",
+      "英山县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "栗香、鲜爽、滋味有厚度",
+    "boundary": "大别山茶，可与岳西/舒城横评",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hubei-07",
+    "name": "伍家台贡茶",
+    "provinceId": "hubei",
+    "province": "湖北",
+    "recognitionRegion": "湖北 · 恩施宣恩",
+    "regionPath": [
+      "湖北",
+      "恩施宣恩",
+      "万寨乡伍家台一带"
+    ],
+    "majorTeaArea": "江北/江南过渡",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "清香鲜醇、回甘，地方历史感强",
+    "boundary": "区域小，优先选择原产标识清晰产品",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hubei-08",
+    "name": "赤壁青砖茶",
+    "provinceId": "hubei",
+    "province": "湖北",
+    "recognitionRegion": "湖北 · 咸宁赤壁",
+    "regionPath": [
+      "湖北",
+      "咸宁赤壁",
+      "赤壁市"
+    ],
+    "majorTeaArea": "江南",
+    "category": "黑茶",
+    "categoryOriginal": "黑茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "陈醇、木香，理解万里茶道与边销茶",
+    "boundary": "传统砖茶重仓储与年份状态",
+    "brands": [
+      "赵李桥（川字牌）",
+      "羊楼洞",
+      "洞庄"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 80,
+    "priceMax": 350,
+    "priceNote": "2026年常规砖/饼/散茶折算；不含稀缺老茶、特殊仓储与收藏款",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.ihchina.cn/project_details/26312.html\nhttps://zhuanlan.zhihu.com/p/343662010"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hubei-09",
+    "name": "襄阳高香茶",
+    "provinceId": "hubei",
+    "province": "湖北",
+    "recognitionRegion": "湖北 · 襄阳秦巴余脉",
+    "regionPath": [
+      "湖北",
+      "襄阳秦巴余脉",
+      "谷城/保康/南漳等"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶为主",
+    "level": "区域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高香鲜爽，是鄂西北常被忽略的一块",
+    "boundary": "区域总品牌，具体产品形态不一",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hunan-01",
+    "name": "君山银针",
+    "provinceId": "hunan",
+    "province": "湖南",
+    "recognitionRegion": "湖南 · 岳阳君山",
+    "regionPath": [
+      "湖南",
+      "岳阳君山",
+      "君山岛及保护区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "黄茶",
+    "categoryOriginal": "黄茶",
+    "level": "名山名茶",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "甜醇、毫香与轻闷黄，是黄茶基准",
+    "boundary": "真正核心产量小，市场仿品多",
+    "brands": [
+      "君山牌"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 1000,
+    "priceMax": 4000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://gxhzs.hunan.gov.cn/gxhzs/ztzl/kjpp/202304/t20230418_29316620.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hunan-02",
+    "name": "安化黑茶",
+    "provinceId": "hunan",
+    "province": "湖南",
+    "recognitionRegion": "湖南 · 益阳安化",
+    "regionPath": [
+      "湖南",
+      "益阳安化",
+      "安化县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "黑茶",
+    "categoryOriginal": "黑茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "松烟/菌花/陈醇谱系丰富，适合按产品形态探索",
+    "boundary": "千两、茯砖、黑砖等不是同一风味",
+    "brands": [
+      "白沙溪（天茯/千两）",
+      "中茶百年木仓",
+      "高马二溪",
+      "怡清源"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 100,
+    "priceMax": 600,
+    "priceNote": "2026年常规砖/饼/散茶折算；不含稀缺老茶、特殊仓储与收藏款",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/343662010\nhttps://zhuanlan.zhihu.com/p/343662010"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hunan-03",
+    "name": "保靖黄金茶",
+    "provinceId": "hunan",
+    "province": "湖南",
+    "recognitionRegion": "湖南 · 湘西保靖",
+    "regionPath": [
+      "湖南",
+      "湘西保靖",
+      "保靖县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "高氨基酸、鲜甜，地方种质辨识度高",
+    "boundary": "“黄金茶”是地方品种与区域品牌，不等于黄金芽",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hunan-04",
+    "name": "古丈毛尖",
+    "provinceId": "hunan",
+    "province": "湖南",
+    "recognitionRegion": "湖南 · 湘西古丈",
+    "regionPath": [
+      "湖南",
+      "湘西古丈",
+      "古丈县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "清香鲜浓、山野感，湘西绿茶代表",
+    "boundary": "工艺与采摘等级影响很大",
+    "brands": [
+      "古阳河",
+      "牛角山"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.chinacoop.gov.cn/HTML/2008/11/19/17667.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hunan-05",
+    "name": "碣滩茶",
+    "provinceId": "hunan",
+    "province": "湖南",
+    "recognitionRegion": "湖南 · 怀化沅陵",
+    "regionPath": [
+      "湖南",
+      "怀化沅陵",
+      "沅陵县碣滩山区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "栗香、鲜醇回甘，是被低估的武陵山茶",
+    "boundary": "历史名气与现代市场声量不匹配",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 900,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hunan-06",
+    "name": "石门银峰",
+    "provinceId": "hunan",
+    "province": "湖南",
+    "recognitionRegion": "湖南 · 常德石门",
+    "regionPath": [
+      "湖南",
+      "常德石门",
+      "石门县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "鲜爽、香气清高，适合找中价位样本",
+    "boundary": "与石门产宜红/红茶并存",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hunan-07",
+    "name": "南岳云雾茶",
+    "provinceId": "hunan",
+    "province": "湖南",
+    "recognitionRegion": "湖南 · 衡阳南岳",
+    "regionPath": [
+      "湖南",
+      "衡阳南岳",
+      "南岳衡山"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "名山茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高山清香、鲜醇，旅游名山但茶传播仍有限",
+    "boundary": "具体茶园海拔差异需看产地",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hunan-08",
+    "name": "汝城白毛茶",
+    "provinceId": "hunan",
+    "province": "湖南",
+    "recognitionRegion": "湖南 · 郴州汝城",
+    "regionPath": [
+      "湖南",
+      "郴州汝城",
+      "汝城县"
+    ],
+    "majorTeaArea": "江南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶/红茶原料",
+    "level": "地方种质茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "本地大叶白毛种，滋味浓、耐泡",
+    "boundary": "茶树品种与成品茶名常混用",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hunan-09",
+    "name": "岳阳黄茶",
+    "provinceId": "hunan",
+    "province": "湖南",
+    "recognitionRegion": "湖南 · 岳阳",
+    "regionPath": [
+      "湖南",
+      "岳阳",
+      "岳阳市相关产区"
+    ],
+    "majorTeaArea": "江南",
+    "category": "黄茶",
+    "categoryOriginal": "黄茶",
+    "level": "区域总品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "可系统认识针形、芽叶型黄茶与闷黄差异",
+    "boundary": "区域品牌覆盖多种黄茶产品",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 400,
+    "priceMax": 1400,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-01",
+    "name": "武夷岩茶",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 南平武夷山",
+    "regionPath": [
+      "福建",
+      "南平武夷山",
+      "武夷山岩茶保护区"
+    ],
+    "majorTeaArea": "江南/华南过渡",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "产区大类",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "岩韵、焙火、品种香，是闽北乌龙总坐标",
+    "boundary": "这是大类；应继续下钻山场、品种与火工",
+    "brands": [
+      "武夷星",
+      "孝文家茶",
+      "曦瓜",
+      "岩上"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 400,
+    "priceMax": 2000,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.brand.zju.edu.cn/2023/0111/c57354a2708714/page.htm\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-02",
+    "name": "武夷山大红袍",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 南平武夷山",
+    "regionPath": [
+      "福建",
+      "南平武夷山",
+      "武夷山核心岩区"
+    ],
+    "majorTeaArea": "江南/华南过渡",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "区域公用品牌/品种名",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "商业知名度极高，适合理解拼配与商品化",
+    "boundary": "母树概念、品种大红袍、商品大红袍不可混同",
+    "brands": [
+      "武夷星",
+      "孝文家茶",
+      "曦瓜",
+      "岩上"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 300,
+    "priceMax": 1500,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.brand.zju.edu.cn/2023/0111/c57354a2708714/page.htm\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-03",
+    "name": "正山小种",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 武夷山桐木关",
+    "regionPath": [
+      "福建",
+      "武夷山桐木关",
+      "星村镇桐木村等"
+    ],
+    "majorTeaArea": "江南/华南过渡",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "小产区名茶",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "松烟桂圆香传统风格与无烟新工艺都值得比较",
+    "boundary": "“正山”强调原产范围",
+    "brands": [
+      "正山堂",
+      "骏德",
+      "元正"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 250,
+    "priceMax": 1200,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.lapsang.cn/Tea.Asp?ID=18\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-04",
+    "name": "金骏眉",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 武夷山桐木关",
+    "regionPath": [
+      "福建",
+      "武夷山桐木关",
+      "桐木村及周边"
+    ],
+    "majorTeaArea": "江南/华南过渡",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "现代高端产品",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "细嫩原料、甜花果香，是高端红茶商业案例",
+    "boundary": "不是独立茶树品种，市场仿制极多",
+    "brands": [
+      "正山堂",
+      "骏德"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 800,
+    "priceMax": 3500,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.lapsang.cn/Tea.Asp?ID=18\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-05",
+    "name": "安溪铁观音",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 泉州安溪",
+    "regionPath": [
+      "福建",
+      "泉州安溪",
+      "安溪县"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "兰花香与观音韵，可横评清香/浓香/陈香",
+    "boundary": "品种、产地、工艺三者都要同时成立",
+    "brands": [
+      "八马（赛珍珠）",
+      "华祥苑",
+      "日春",
+      "中闽魏氏"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 250,
+    "priceMax": 1200,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.brand.zju.edu.cn/2023/0111/c57354a2708714/page.htm\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-06",
+    "name": "永春佛手",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 泉州永春",
+    "regionPath": [
+      "福建",
+      "泉州永春",
+      "永春县"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "香橼/雪梨样香气、汤感厚，个性鲜明",
+    "boundary": "佛手既是品种名也常作茶名",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-07",
+    "name": "漳平水仙",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 龙岩漳平",
+    "regionPath": [
+      "福建",
+      "龙岩漳平",
+      "漳平市"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "少见方块紧压乌龙，花香清甜",
+    "boundary": "水仙品种在多产区存在，漳平以纸包方块形著称",
+    "brands": [
+      "九鹏"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.brand.zju.edu.cn/2023/0111/c57354a2708714/page.htm\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-08",
+    "name": "平和白芽奇兰",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 漳州平和",
+    "regionPath": [
+      "福建",
+      "漳州平和",
+      "平和县"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "兰花/蜜香明显，常有较好性价比",
+    "boundary": "奇兰品种在武夷等地也有种植",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-09",
+    "name": "福鼎白茶",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 宁德福鼎",
+    "regionPath": [
+      "福建",
+      "宁德福鼎",
+      "福鼎市"
+    ],
+    "majorTeaArea": "华南",
+    "category": "白茶",
+    "categoryOriginal": "白茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "毫香、清甜到陈醇，产品形态完整",
+    "boundary": "白毫银针/白牡丹/寿眉是等级形态，不等于产区",
+    "brands": [
+      "品品香（晒白金）",
+      "绿雪芽",
+      "六妙",
+      "鼎白"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 300,
+    "priceMax": 1500,
+    "priceNote": "2026年新茶及常规近年茶参考；不含高年份老白茶、首日芽和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.jd.com/jiage/619676c282331d6bc321.html\nhttps://www.jd.com/jiage/619676c282331d6bc321.html"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-10",
+    "name": "政和白茶",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 南平政和",
+    "regionPath": [
+      "福建",
+      "南平政和",
+      "政和县"
+    ],
+    "majorTeaArea": "江南/华南过渡",
+    "category": "白茶",
+    "categoryOriginal": "白茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "滋味较厚、山场感明显，可与福鼎横评",
+    "boundary": "产区、品种、萎凋条件共同塑造风格",
+    "brands": [
+      "隆合",
+      "云根白茶"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1200,
+    "priceNote": "2026年新茶及常规近年茶参考；不含高年份老白茶、首日芽和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://nynct.fj.gov.cn/xxgk/zfxxgk/fdzdgknr/nyyw/ywgz/202512/P020251203407052587807.pdf\nhttps://www.jd.com/jiage/619676c282331d6bc321.html"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-11",
+    "name": "坦洋工夫",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 宁德福安",
+    "regionPath": [
+      "福建",
+      "宁德福安",
+      "坦洋村及福安产区"
+    ],
+    "majorTeaArea": "华南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "历史红茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "甜香、桂圆/花果方向，是闽红三大工夫之一",
+    "boundary": "与白琳工夫、政和工夫可做三角对照",
+    "brands": [
+      "新坦洋",
+      "隽永天香"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 200,
+    "priceMax": 750,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.brand.zju.edu.cn/2023/0111/c57354a2708714/page.htm\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-12",
+    "name": "政和工夫",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 南平政和",
+    "regionPath": [
+      "福建",
+      "南平政和",
+      "政和县"
+    ],
+    "majorTeaArea": "江南/华南过渡",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "历史红茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "花果香、汤感较醇厚",
+    "boundary": "与政和白茶同产区但工艺完全不同",
+    "brands": [
+      "政名"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.brand.zju.edu.cn/2023/0111/c57354a2708714/page.htm\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-13",
+    "name": "白琳工夫",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 宁德福鼎",
+    "regionPath": [
+      "福建",
+      "宁德福鼎",
+      "白琳镇及周边"
+    ],
+    "majorTeaArea": "华南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "历史红茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "甜香柔和，闽红谱系中市场能见度较低",
+    "boundary": "复兴型历史茶，批次差异较大",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "fujian-14",
+    "name": "福州茉莉花茶",
+    "provinceId": "fujian",
+    "province": "福建",
+    "recognitionRegion": "福建 · 福州",
+    "regionPath": [
+      "福建",
+      "福州",
+      "福州市传统窨制体系"
+    ],
+    "majorTeaArea": "华南",
+    "category": "再加工茶",
+    "categoryOriginal": "再加工茶",
+    "level": "城市工艺品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "鲜灵花香与茶坯融合，理解窨制工艺",
+    "boundary": "加工地/花源/茶坯产地可能不同",
+    "brands": [
+      "春伦",
+      "闽榕",
+      "中莉"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 180,
+    "priceMax": 800,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.brand.zju.edu.cn/2023/0111/c57354a2708714/page.htm\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangdong-01",
+    "name": "凤凰单丛",
+    "provinceId": "guangdong",
+    "province": "广东",
+    "recognitionRegion": "广东 · 潮州凤凰山",
+    "regionPath": [
+      "广东",
+      "潮州凤凰山",
+      "潮安区凤凰镇"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "产区大类",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "香型繁多、山韵强，是单株/品系文化典型",
+    "boundary": "鸭屎香等是香型/品系商品名，勿只看名字",
+    "brands": [
+      "宋凰",
+      "天池",
+      "千庭"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 300,
+    "priceMax": 1800,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.zhihu.com/tardis/bd/art/720762352\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangdong-02",
+    "name": "英德红茶（英红九号）",
+    "provinceId": "guangdong",
+    "province": "广东",
+    "recognitionRegion": "广东 · 清远英德",
+    "regionPath": [
+      "广东",
+      "清远英德",
+      "英德市"
+    ],
+    "majorTeaArea": "华南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "区域公用品牌/品种产品",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "浓强鲜爽、花果甜香，直饮与奶茶都能成立",
+    "boundary": "英德红茶是产区品牌；英红九号是核心品种/产品线",
+    "brands": [
+      "英红牌",
+      "积庆里",
+      "八百秀才",
+      "鸿雁"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 180,
+    "priceMax": 800,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://xczxhxzjlj.sz.gov.cn/attachment/1/1505/1505809/11702155.pdf\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangdong-03",
+    "name": "仁化白毛茶",
+    "provinceId": "guangdong",
+    "province": "广东",
+    "recognitionRegion": "广东 · 韶关仁化",
+    "regionPath": [
+      "广东",
+      "韶关仁化",
+      "仁化县"
+    ],
+    "majorTeaArea": "华南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶/红茶原料",
+    "level": "地方种质茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "白毫多、滋味浓，是粤北地方资源",
+    "boundary": "同名常兼指品种与成品",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangdong-04",
+    "name": "乐昌白毛茶",
+    "provinceId": "guangdong",
+    "province": "广东",
+    "recognitionRegion": "广东 · 韶关乐昌",
+    "regionPath": [
+      "广东",
+      "韶关乐昌",
+      "乐昌市"
+    ],
+    "majorTeaArea": "华南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶/红茶原料",
+    "level": "地方种质茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "香高味浓、耐泡，适合补粤北茶地图",
+    "boundary": "与仁化白毛茶相近但产地不同",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangdong-05",
+    "name": "紫金蝉茶",
+    "provinceId": "guangdong",
+    "province": "广东",
+    "recognitionRegion": "广东 · 河源紫金",
+    "regionPath": [
+      "广东",
+      "河源紫金",
+      "紫金县"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙/红茶风格",
+    "level": "县域特色茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "小绿叶蝉着涎形成蜜香，风格讨喜",
+    "boundary": "“蝉茶”强调原料受虫咬与相应工艺",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 200,
+    "priceMax": 800,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangdong-06",
+    "name": "大埔西岩茶",
+    "provinceId": "guangdong",
+    "province": "广东",
+    "recognitionRegion": "广东 · 梅州大埔",
+    "regionPath": [
+      "广东",
+      "梅州大埔",
+      "大埔县西岩山"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "县域特色茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "熟果/花香与醇厚感，客家茶区代表",
+    "boundary": "市场规模不大，优先找本地产制",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 200,
+    "priceMax": 800,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangdong-07",
+    "name": "罗浮山茶",
+    "provinceId": "guangdong",
+    "province": "广东",
+    "recognitionRegion": "广东 · 惠州博罗",
+    "regionPath": [
+      "广东",
+      "惠州博罗",
+      "罗浮山一带"
+    ],
+    "majorTeaArea": "华南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶为主",
+    "level": "名山地方茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "清香鲜爽，岭南名山茶的补充样本",
+    "boundary": "茶名覆盖产品较宽，需看具体工艺",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangdong-08",
+    "name": "石古坪乌龙",
+    "provinceId": "guangdong",
+    "province": "广东",
+    "recognitionRegion": "广东 · 潮州潮安",
+    "regionPath": [
+      "广东",
+      "潮州潮安",
+      "凤凰镇石古坪"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "小产区品种茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "香气清幽、山野感，畲族传统茶线索",
+    "boundary": "产量少，常被凤凰单丛大品牌遮蔽",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 200,
+    "priceMax": 800,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangxi-01",
+    "name": "梧州六堡茶",
+    "provinceId": "guangxi",
+    "province": "广西",
+    "recognitionRegion": "广西 · 梧州",
+    "regionPath": [
+      "广西",
+      "梧州",
+      "苍梧县六堡镇及梧州保护区"
+    ],
+    "majorTeaArea": "华南",
+    "category": "黑茶",
+    "categoryOriginal": "黑茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "槟榔香、陈香、醇滑，适合认识南方侨销黑茶",
+    "boundary": "农家六堡与现代工艺六堡风格不同",
+    "brands": [
+      "三鹤（经典系列）",
+      "中茶窖藏六堡",
+      "茂圣",
+      "天誉"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 120,
+    "priceMax": 700,
+    "priceNote": "2026年常规砖/饼/散茶折算；不含稀缺老茶、特殊仓储与收藏款",
+    "sourceUrls": [
+      "http://www.brand.zju.edu.cn/2023/0222/c57354a2717800/page.htm"
+    ],
+    "commercialSourceUrls": [
+      "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/748abf88616c408a9790ed760bfca3dd\nhttps://zhuanlan.zhihu.com/p/343662010"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangxi-02",
+    "name": "横州茉莉花茶",
+    "provinceId": "guangxi",
+    "province": "广西",
+    "recognitionRegion": "广西 · 南宁横州",
+    "regionPath": [
+      "广西",
+      "南宁横州",
+      "横州市"
+    ],
+    "majorTeaArea": "华南",
+    "category": "再加工茶",
+    "categoryOriginal": "再加工茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "花源规模大，适合比较不同窨次与茶坯",
+    "boundary": "产区优势主要含茉莉花与窨制产业链",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 180,
+    "priceMax": 800,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangxi-03",
+    "name": "凌云白毫茶",
+    "provinceId": "guangxi",
+    "province": "广西",
+    "recognitionRegion": "广西 · 百色凌云",
+    "regionPath": [
+      "广西",
+      "百色凌云",
+      "凌云县"
+    ],
+    "majorTeaArea": "华南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶/红茶",
+    "level": "地方品种与区域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "芽叶肥壮、毫多，风味浓而有香",
+    "boundary": "同一地方品种可制多茶类",
+    "brands": [
+      "浪伏"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 200,
+    "priceMax": 750,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.eco.gov.cn/news_info/2375.html\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangxi-04",
+    "name": "桂平西山茶",
+    "provinceId": "guangxi",
+    "province": "广西",
+    "recognitionRegion": "广西 · 贵港桂平",
+    "regionPath": [
+      "广西",
+      "贵港桂平",
+      "桂平市西山"
+    ],
+    "majorTeaArea": "华南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "历史名茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "清香鲜醇，广西传统绿茶代表",
+    "boundary": "小产区，注意原产标识",
+    "brands": [
+      "棋盘石"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://swt.gxzf.gov.cn/zt/gxtc/mpytc/t805362.shtml\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangxi-05",
+    "name": "昭平茶",
+    "provinceId": "guangxi",
+    "province": "广西",
+    "recognitionRegion": "广西 · 贺州昭平",
+    "regionPath": [
+      "广西",
+      "贺州昭平",
+      "昭平县"
+    ],
+    "majorTeaArea": "华南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶/红茶",
+    "level": "区域总品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "生态产区、产品类型多，常有性价比",
+    "boundary": "不是单一工艺茶名",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangxi-06",
+    "name": "三江茶",
+    "provinceId": "guangxi",
+    "province": "广西",
+    "recognitionRegion": "广西 · 柳州三江",
+    "regionPath": [
+      "广西",
+      "柳州三江",
+      "三江侗族自治县"
+    ],
+    "majorTeaArea": "华南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶/红茶",
+    "level": "区域总品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高山香气、鲜醇，侗乡产区值得探索",
+    "boundary": "购买时看清具体茶类与采摘季",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guangxi-07",
+    "name": "覃塘毛尖",
+    "provinceId": "guangxi",
+    "province": "广西",
+    "recognitionRegion": "广西 · 贵港覃塘",
+    "regionPath": [
+      "广西",
+      "贵港覃塘",
+      "覃塘区"
+    ],
+    "majorTeaArea": "华南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域特色茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "鲜爽清香，市场能见度低",
+    "boundary": "优先找地理标志或本地合作社样品",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hainan-01",
+    "name": "五指山红茶",
+    "provinceId": "hainan",
+    "province": "海南",
+    "recognitionRegion": "海南 · 五指山中南部",
+    "regionPath": [
+      "海南",
+      "五指山中南部",
+      "五指山市水满乡为核心"
+    ],
+    "majorTeaArea": "华南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "海南大叶种的浓强鲜爽与海岛风味",
+    "boundary": "五指山绿茶/水满茶亦存在，注意工艺",
+    "brands": [
+      "水满润红"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 220,
+    "priceMax": 900,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "https://www.ctma.com.cn/hangyeyaowen/76992.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.ctma.com.cn/hangyeyaowen/76992.html\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hainan-02",
+    "name": "白沙绿茶",
+    "provinceId": "hainan",
+    "province": "海南",
+    "recognitionRegion": "海南 · 白沙鹦哥岭",
+    "regionPath": [
+      "海南",
+      "白沙鹦哥岭",
+      "白沙黎族自治县"
+    ],
+    "majorTeaArea": "华南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "上市早、滋味浓厚甘醇，热带茶区样本",
+    "boundary": "核心叙事为白沙陨石坑周边产区",
+    "brands": [
+      "白沙牌",
+      "薄沙牌",
+      "陨坑牌"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 220,
+    "priceMax": 900,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://www.ctma.com.cn/hangyeyaowen/76992.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.ctma.com.cn/hangyeyaowen/76992.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "hainan-03",
+    "name": "水满茶",
+    "provinceId": "hainan",
+    "province": "海南",
+    "recognitionRegion": "海南 · 五指山水满",
+    "regionPath": [
+      "海南",
+      "五指山水满",
+      "水满乡"
+    ],
+    "majorTeaArea": "华南",
+    "category": "红茶",
+    "categoryOriginal": "红茶/绿茶",
+    "level": "小产区茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "本地大叶种，香气高、滋味厚",
+    "boundary": "水满既是地名也常作商品系列名",
+    "brands": [
+      "水满润红"
+    ],
+    "brandRole": "小产区代表",
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://www.ctma.com.cn/hangyeyaowen/76992.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.ctma.com.cn/hangyeyaowen/76992.html\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "yunnan-01",
+    "name": "普洱茶",
+    "provinceId": "yunnan",
+    "province": "云南",
+    "recognitionRegion": "云南 · 西双版纳—普洱—临沧",
+    "regionPath": [
+      "云南",
+      "西双版纳—普洱—临沧",
+      "多市州地理标志范围"
+    ],
+    "majorTeaArea": "西南",
+    "category": "黑茶",
+    "categoryOriginal": "晒青/后发酵（生熟）",
+    "level": "产区大类",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "山头、树龄、仓储、工艺共同决定风格，体系最值得长期下钻",
+    "boundary": "大产区之下再分西双版纳、普洱、临沧与具体山头",
+    "brands": [
+      "大益（7542/7572）",
+      "下关（甲沱/特沱）",
+      "中茶（7581）",
+      "澜沧古茶（0085）"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 150,
+    "priceMax": 1200,
+    "priceNote": "2026年常规品牌新茶/近年工厂货折算；不含名山古树、老茶和炒作批次",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.dayitea.com/da-yi-cha\nhttps://www.dayijiage.com/"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "yunnan-02",
+    "name": "凤庆滇红",
+    "provinceId": "yunnan",
+    "province": "云南",
+    "recognitionRegion": "云南 · 临沧凤庆",
+    "regionPath": [
+      "云南",
+      "临沧凤庆",
+      "凤庆县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "蜜糖/花果香、浓强鲜爽，是大叶种红茶坐标",
+    "boundary": "滇红是云南红茶大类，凤庆是核心产区之一",
+    "brands": [
+      "凤牌（经典58/金针/金芽）",
+      "中茶滇红"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.puercn.com/hangqing/hongcha/dianhongfengpai/29745/20260605.html\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "yunnan-03",
+    "name": "勐海茶",
+    "provinceId": "yunnan",
+    "province": "云南",
+    "recognitionRegion": "云南 · 西双版纳勐海",
+    "regionPath": [
+      "云南",
+      "西双版纳勐海",
+      "勐海县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "黑茶",
+    "categoryOriginal": "普洱茶原料/成品",
+    "level": "县域产区品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "滋味厚、茶气强的典型想象，山头资源密集",
+    "boundary": "应继续下钻布朗山、勐宋、南糯山等",
+    "brands": [
+      "大益",
+      "福海",
+      "陈升号"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 200,
+    "priceMax": 800,
+    "priceNote": "2026年常规品牌新茶/近年工厂货折算；不含名山古树、老茶和炒作批次",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.dayitea.com/da-yi-cha\nhttps://www.dayijiage.com/"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "yunnan-04",
+    "name": "景迈山古树茶",
+    "provinceId": "yunnan",
+    "province": "云南",
+    "recognitionRegion": "云南 · 普洱澜沧",
+    "regionPath": [
+      "云南",
+      "普洱澜沧",
+      "景迈山"
+    ],
+    "majorTeaArea": "西南",
+    "category": "黑茶",
+    "categoryOriginal": "普洱生茶/晒青",
+    "level": "山系产区",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "兰香、甜润与古茶林生态辨识度高",
+    "boundary": "已进入山系层级，村寨层级留待第二轮",
+    "brands": [
+      "澜沧古茶（001/0085）",
+      "柏联普洱"
+    ],
+    "brandRole": "山系代表",
+    "priceMin": 800,
+    "priceMax": 3000,
+    "priceNote": "2026年常规品牌新茶/近年工厂货折算；不含名山古树、老茶和炒作批次",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.dayijiage.com/\nhttps://www.dayijiage.com/"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "yunnan-05",
+    "name": "景谷大白茶（月光白）",
+    "provinceId": "yunnan",
+    "province": "云南",
+    "recognitionRegion": "云南 · 普洱景谷",
+    "regionPath": [
+      "云南",
+      "普洱景谷",
+      "景谷傣族彝族自治县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "白茶",
+    "categoryOriginal": "白茶/地方工艺",
+    "level": "地方品种茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "甜柔、花果香，可认识云南白茶路线",
+    "boundary": "“月光白”工艺与原料边界市场上并不总统一",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 200,
+    "priceMax": 800,
+    "priceNote": "2026年新茶及常规近年茶参考；不含高年份老白茶、首日芽和重礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.jd.com/jiage/619676c282331d6bc321.html"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "yunnan-06",
+    "name": "南糯白毫",
+    "provinceId": "yunnan",
+    "province": "云南",
+    "recognitionRegion": "云南 · 西双版纳勐海",
+    "regionPath": [
+      "云南",
+      "西双版纳勐海",
+      "南糯山一带"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "历史名优茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "大叶种绿茶鲜浓、毫香明显",
+    "boundary": "与南糯山普洱茶是不同工艺产品",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "yunnan-07",
+    "name": "宝洪茶",
+    "provinceId": "yunnan",
+    "province": "云南",
+    "recognitionRegion": "云南 · 昆明宜良",
+    "regionPath": [
+      "云南",
+      "昆明宜良",
+      "宝洪山"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "历史名茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高香鲜爽，是云南大叶种之外的小众绿茶线",
+    "boundary": "产量小，商品可得性有限",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "yunnan-08",
+    "name": "昌宁红茶",
+    "provinceId": "yunnan",
+    "province": "云南",
+    "recognitionRegion": "云南 · 保山昌宁",
+    "regionPath": [
+      "云南",
+      "保山昌宁",
+      "昌宁县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "县域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "甜香浓醇，常比头部滇红品牌更亲民",
+    "boundary": "云南红茶的非凤庆重要产区",
+    "brands": [
+      "昌宁红"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "yunnan-09",
+    "name": "下关沱茶",
+    "provinceId": "yunnan",
+    "province": "云南",
+    "recognitionRegion": "云南 · 大理下关",
+    "regionPath": [
+      "云南",
+      "大理下关",
+      "大理市加工节点"
+    ],
+    "majorTeaArea": "西南",
+    "category": "黑茶",
+    "categoryOriginal": "紧压茶/普洱茶",
+    "level": "加工与商业节点",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "烟香、紧压与仓储转化，理解茶厂风格",
+    "boundary": "这是加工品牌/形制节点，不等于单一鲜叶产区",
+    "brands": [
+      "下关（甲级沱/特级沱/8653）"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 100,
+    "priceMax": 500,
+    "priceNote": "2026年常规品牌新茶/近年工厂货折算；不含名山古树、老茶和炒作批次",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.dayitea.com/da-yi-cha\nhttps://www.dayijiage.com/"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guizhou-01",
+    "name": "都匀毛尖",
+    "provinceId": "guizhou",
+    "province": "贵州",
+    "recognitionRegion": "贵州 · 黔南都匀",
+    "regionPath": [
+      "贵州",
+      "黔南都匀",
+      "都匀市"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "清鲜、毫香、回甘，是贵州名绿茶基础坐标",
+    "boundary": "同为卷曲形绿茶，注意与碧螺春型外形区分",
+    "brands": [
+      "贵天下",
+      "都匀毛尖集团"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 400,
+    "priceMax": 1600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.gzszx.gov.cn/gzzxb/web/doc/detail/1984/B4\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guizhou-02",
+    "name": "湄潭翠芽",
+    "provinceId": "guizhou",
+    "province": "贵州",
+    "recognitionRegion": "贵州 · 遵义湄潭",
+    "regionPath": [
+      "贵州",
+      "遵义湄潭",
+      "湄潭县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "扁形、嫩栗香、鲜爽，供应稳定",
+    "boundary": "贵州大产区中商业化较成熟",
+    "brands": [
+      "兰馨",
+      "栗香",
+      "阳春白雪"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.qiancha100.com/Brand.aspx\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guizhou-03",
+    "name": "遵义红",
+    "provinceId": "guizhou",
+    "province": "贵州",
+    "recognitionRegion": "贵州 · 遵义",
+    "regionPath": [
+      "贵州",
+      "遵义",
+      "湄潭/凤冈等黔北产区"
+    ],
+    "majorTeaArea": "西南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "花果甜香、汤感醇和，是贵州红茶代表",
+    "boundary": "区域总品牌，原料县域较宽",
+    "brands": [
+      "贵天下",
+      "兰馨",
+      "琦福苑"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 200,
+    "priceMax": 750,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.gzszx.gov.cn/gzzxb/web/doc/detail/1984/B4\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guizhou-04",
+    "name": "凤冈锌硒茶",
+    "provinceId": "guizhou",
+    "province": "贵州",
+    "recognitionRegion": "贵州 · 遵义凤冈",
+    "regionPath": [
+      "贵州",
+      "遵义凤冈",
+      "凤冈县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶为主",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "鲜醇、生态产区标签强，常有口粮价值",
+    "boundary": "矿物元素是产区营销点，不代替感官判断",
+    "brands": [
+      "仙人岭"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.qiancha100.com/Brand.aspx\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guizhou-05",
+    "name": "石阡苔茶",
+    "provinceId": "guizhou",
+    "province": "贵州",
+    "recognitionRegion": "贵州 · 铜仁石阡",
+    "regionPath": [
+      "贵州",
+      "铜仁石阡",
+      "石阡县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶/红茶/白茶",
+    "level": "地方品种与区域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "本地苔茶种香高味醇、耐泡，种质价值突出",
+    "boundary": "不是单一茶类，购买时看具体工艺",
+    "brands": [
+      "苔茶世家"
+    ],
+    "brandRole": "小产区代表",
+    "priceMin": 220,
+    "priceMax": 800,
+    "priceNote": "2026年新茶及常规近年茶参考；不含高年份老白茶、首日芽和重礼盒",
+    "sourceUrls": [
+      "https://www.teaexpo.org.cn/show_4937"
+    ],
+    "commercialSourceUrls": [
+      "https://www.qiancha100.com/Brand.aspx\nhttps://www.jd.com/jiage/619676c282331d6bc321.html"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guizhou-06",
+    "name": "正安白茶",
+    "provinceId": "guizhou",
+    "province": "贵州",
+    "recognitionRegion": "贵州 · 遵义正安",
+    "regionPath": [
+      "贵州",
+      "遵义正安",
+      "正安县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "鲜甜、氨基酸感强，适合与安吉白茶横评",
+    "boundary": "名字有白茶，工艺归绿茶",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://www.teaexpo.org.cn/show_4937"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guizhou-07",
+    "name": "普安红茶",
+    "provinceId": "guizhou",
+    "province": "贵州",
+    "recognitionRegion": "贵州 · 黔西南普安",
+    "regionPath": [
+      "贵州",
+      "黔西南普安",
+      "普安县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "花香、浓醇甘甜，早春茶优势明显",
+    "boundary": "产区也制绿茶，红茶是重点品牌",
+    "brands": [
+      "正山堂·普安红",
+      "福娘红"
+    ],
+    "brandRole": "区域标杆",
+    "priceMin": 180,
+    "priceMax": 700,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "https://mzt.guizhou.gov.cn/ztzl/rdzt/gzdmgs/202504/t20250418_87542002.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.gzszx.gov.cn/gzzxb/web/doc/detail/1984/B4\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "guizhou-08",
+    "name": "雷山银球茶",
+    "provinceId": "guizhou",
+    "province": "贵州",
+    "recognitionRegion": "贵州 · 黔东南雷山",
+    "regionPath": [
+      "贵州",
+      "黔东南雷山",
+      "雷山县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "民族地区特色茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "球形手工造型、鲜醇，辨识度高",
+    "boundary": "造型成本高，适合少量体验",
+    "brands": [
+      "脚尧"
+    ],
+    "brandRole": "小产区代表",
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://mzt.guizhou.gov.cn/ztzl/rdzt/gzdmgs/202504/t20250418_87542002.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.qiancha100.com/Brand.aspx\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-01",
+    "name": "蒙顶甘露",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 雅安蒙顶山",
+    "regionPath": [
+      "四川",
+      "雅安蒙顶山",
+      "名山区蒙顶山"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "名山名茶",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "卷曲细嫩、鲜甜清香，川茶基础坐标",
+    "boundary": "蒙顶山茶是大品牌，甘露是具体产品",
+    "brands": [
+      "跃华",
+      "味独珍",
+      "皇茗园"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 400,
+    "priceMax": 1500,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://sichuan.scol.com.cn/amsc/202007/57843167.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-02",
+    "name": "蒙顶黄芽",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 雅安蒙顶山",
+    "regionPath": [
+      "四川",
+      "雅安蒙顶山",
+      "名山区蒙顶山"
+    ],
+    "majorTeaArea": "西南",
+    "category": "黄茶",
+    "categoryOriginal": "黄茶",
+    "level": "名山名茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "甜醇、熟香与闷黄感，黄茶重要样本",
+    "boundary": "市场常偏绿茶化，工艺要核验",
+    "brands": [
+      "皇茗园",
+      "跃华"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 600,
+    "priceMax": 2200,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://nyncj.yaan.gov.cn/xinwen/show/5725b67d3801bf43a96360cf1d3dcab6.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-03",
+    "name": "雅安藏茶",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 雅安",
+    "regionPath": [
+      "四川",
+      "雅安",
+      "雨城/名山等传统产区"
+    ],
+    "majorTeaArea": "西南",
+    "category": "黑茶",
+    "categoryOriginal": "黑茶",
+    "level": "边销茶体系",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "陈醇顺滑，理解川藏茶马贸易",
+    "boundary": "产品形态与原料等级跨度大",
+    "brands": [
+      "雅安茶厂（康砖/金尖）",
+      "兄弟友谊"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 80,
+    "priceMax": 400,
+    "priceNote": "2026年常规砖/饼/散茶折算；不含稀缺老茶、特殊仓储与收藏款",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://nyncj.yaan.gov.cn/xinwen/show/5725b67d3801bf43a96360cf1d3dcab6.html\nhttps://zhuanlan.zhihu.com/p/343662010"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-04",
+    "name": "峨眉竹叶青",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 乐山峨眉山",
+    "regionPath": [
+      "四川",
+      "乐山峨眉山",
+      "峨眉山市"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "商业名茶/企业品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "嫩栗香、鲜爽，现代名优绿茶商业化案例",
+    "boundary": "“竹叶青”兼具公共认知与企业品牌属性",
+    "brands": [
+      "竹叶青（品味/静心/论道）"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 800,
+    "priceMax": 3000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuyeqing-tea.jd.com/\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-05",
+    "name": "川红工夫",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 宜宾",
+    "regionPath": [
+      "四川",
+      "宜宾",
+      "宜宾多县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "历史红茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "橘糖/花果甜香、浓醇，老牌工夫红茶",
+    "boundary": "川红大产区不止一个县",
+    "brands": [
+      "川红集团（川红工夫/贵妃红）"
+    ],
+    "brandRole": "区域标杆",
+    "priceMin": 200,
+    "priceMax": 750,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://sichuan.scol.com.cn/amsc/202007/57843167.html\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-06",
+    "name": "宜宾早茶",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 宜宾",
+    "regionPath": [
+      "四川",
+      "宜宾",
+      "宜宾市早茶产区"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶为主",
+    "level": "区域总品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "上市早、鲜爽，适合观察早生种与季节溢价",
+    "boundary": "区域品牌覆盖多企业与产品",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-07",
+    "name": "蒲江雀舌",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 成都蒲江",
+    "regionPath": [
+      "四川",
+      "成都蒲江",
+      "蒲江县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "芽形整齐、鲜爽甜润，稳定易入门",
+    "boundary": "“雀舌”是常见造型名，认准蒲江产地",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-08",
+    "name": "马边绿茶",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 乐山马边",
+    "regionPath": [
+      "四川",
+      "乐山马边",
+      "马边彝族自治县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高山鲜爽、价格常亲民，是扩图好样本",
+    "boundary": "区域总品牌，具体等级差异大",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-09",
+    "name": "纳溪特早茶",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 泸州纳溪",
+    "regionPath": [
+      "四川",
+      "泸州纳溪",
+      "纳溪区"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "极早上市、鲜爽，适合比较“早”与“好”是否一致",
+    "boundary": "时间优势明显，不应仅按上市日期判断品质",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://www.teaexpo.org.cn/show_4937"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "sichuan-10",
+    "name": "北川苔子茶",
+    "provinceId": "sichuan",
+    "province": "四川",
+    "recognitionRegion": "四川 · 绵阳北川",
+    "regionPath": [
+      "四川",
+      "绵阳北川",
+      "北川羌族自治县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶/红茶",
+    "level": "地方品种与区域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "本地苔子种、香高味浓，羌山茶区代表",
+    "boundary": "同一品种可做不同茶类",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://www.teaexpo.org.cn/show_4937"
+    ],
+    "commercialSourceUrls": [
+      "https://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "chongqing-01",
+    "name": "永川秀芽",
+    "provinceId": "chongqing",
+    "province": "重庆",
+    "recognitionRegion": "重庆 · 永川",
+    "regionPath": [
+      "重庆",
+      "永川",
+      "永川区"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "针形、鲜嫩高香、回甘，重庆绿茶坐标",
+    "boundary": "现代研制名茶，原料限定永川",
+    "brands": [
+      "云岭",
+      "永荣",
+      "新胜"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://dfz.cq.gov.cn/zqlswh/ntcp/202311/t20231102_12512045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://jda.cq.gov.cn/web/article/web/content_1461660512179675136.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "chongqing-02",
+    "name": "南川大树茶",
+    "provinceId": "chongqing",
+    "province": "重庆",
+    "recognitionRegion": "重庆 · 南川金佛山",
+    "regionPath": [
+      "重庆",
+      "南川金佛山",
+      "德隆/合溪/古花等"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "地方种质茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "叶质厚、耐泡，古茶树资源线索独特",
+    "boundary": "野生资源保护优先，商品量有限",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 500,
+    "priceMax": 1800,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://dfz.cq.gov.cn/zqlswh/ntcp/202311/t20231102_12511812.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "chongqing-03",
+    "name": "秀山毛尖",
+    "provinceId": "chongqing",
+    "province": "重庆",
+    "recognitionRegion": "重庆 · 武陵山秀山",
+    "regionPath": [
+      "重庆",
+      "武陵山秀山",
+      "秀山县"
+    ],
+    "majorTeaArea": "西南",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域特色茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "嫩栗香、鲜醇甘滑，武陵山高海拔样本",
+    "boundary": "全国曝光较少",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "https://zscqj.cq.gov.cn/zwfw/bmfw/dlbzfw/cqdbml/202403/t20240313_13035374.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "chongqing-04",
+    "name": "鸡鸣贡茶",
+    "provinceId": "chongqing",
+    "province": "重庆",
+    "recognitionRegion": "重庆 · 城口大巴山",
+    "regionPath": [
+      "重庆",
+      "城口大巴山",
+      "城口县鸡鸣乡一带"
+    ],
+    "majorTeaArea": "西南/江北过渡",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "地方历史茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高山鲜爽、地方历史感强",
+    "boundary": "规模小，来源与批次稳定性需核验",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "henan-01",
+    "name": "信阳毛尖",
+    "provinceId": "henan",
+    "province": "河南",
+    "recognitionRegion": "河南 · 信阳大别山",
+    "regionPath": [
+      "河南",
+      "信阳大别山",
+      "浉河/罗山/光山等"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "全国高知名",
+    "exploration": "A 基础坐标",
+    "flavorSummary": "熟栗香、滋味浓厚，是江北绿茶核心坐标",
+    "boundary": "核心山场与大产区价格差异显著",
+    "brands": [
+      "文新",
+      "龙潭",
+      "蓝天",
+      "九华山"
+    ],
+    "brandRole": "全国标杆",
+    "priceMin": 400,
+    "priceMax": 1600,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "henan-02",
+    "name": "信阳红",
+    "provinceId": "henan",
+    "province": "河南",
+    "recognitionRegion": "河南 · 信阳",
+    "regionPath": [
+      "河南",
+      "信阳",
+      "信阳市茶区"
+    ],
+    "majorTeaArea": "江北",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "区域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "甜香醇和，是同一原料体系的红茶表达",
+    "boundary": "现代区域红茶品牌",
+    "brands": [
+      "文新（信阳红）",
+      "龙潭"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 150,
+    "priceMax": 600,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "henan-03",
+    "name": "桐柏玉叶",
+    "provinceId": "henan",
+    "province": "河南",
+    "recognitionRegion": "河南 · 南阳桐柏山",
+    "regionPath": [
+      "河南",
+      "南阳桐柏山",
+      "桐柏县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域特色茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "栗香、鲜爽，江北南缘小众产区",
+    "boundary": "与桐柏红茶可做同产区工艺对照",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "henan-04",
+    "name": "仰天雪绿",
+    "provinceId": "henan",
+    "province": "河南",
+    "recognitionRegion": "河南 · 信阳固始",
+    "regionPath": [
+      "河南",
+      "信阳固始",
+      "固始县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "地方名茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "清香鲜醇，豫南地方茶补充样本",
+    "boundary": "市场能见度较低",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "shaanxi-01",
+    "name": "汉中仙毫",
+    "provinceId": "shaanxi",
+    "province": "陕西",
+    "recognitionRegion": "陕西 · 汉中秦巴山区",
+    "regionPath": [
+      "陕西",
+      "汉中秦巴山区",
+      "汉中多县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "栗香、鲜醇、耐泡，秦巴茶核心坐标",
+    "boundary": "区域品牌覆盖多个县与企业",
+    "brands": [
+      "东裕",
+      "汉家刘氏",
+      "鹏翔"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://nynct.shaanxi.gov.cn/zt/snnyppyszt/yszt2021qypp/202412/t20241230_3276361.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "shaanxi-02",
+    "name": "紫阳富硒茶",
+    "provinceId": "shaanxi",
+    "province": "陕西",
+    "recognitionRegion": "陕西 · 安康紫阳",
+    "regionPath": [
+      "陕西",
+      "安康紫阳",
+      "紫阳县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶为主",
+    "level": "县域品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "香高味浓，地方群体种与山地风土值得关注",
+    "boundary": "“富硒”是产区标签，不代替品质判断",
+    "brands": [
+      "紫阳和平茶业",
+      "汉家"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 250,
+    "priceMax": 1000,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://www.shaanxi.gov.cn/zfxxgk/zfgb/2016_4016/d7q_4023/201604/P020200927405274770830.pdf\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "shaanxi-03",
+    "name": "平利女娲茶",
+    "provinceId": "shaanxi",
+    "province": "陕西",
+    "recognitionRegion": "陕西 · 安康平利",
+    "regionPath": [
+      "陕西",
+      "安康平利",
+      "平利县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "清香鲜爽，秦巴腹地的性价比候选",
+    "boundary": "区域品牌下产品形态多",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "shaanxi-04",
+    "name": "商南泉茗",
+    "provinceId": "shaanxi",
+    "province": "陕西",
+    "recognitionRegion": "陕西 · 商洛商南",
+    "regionPath": [
+      "陕西",
+      "商洛商南",
+      "商南县"
+    ],
+    "majorTeaArea": "江北",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域特色茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高山栗香、鲜醇，知名度较低",
+    "boundary": "北缘茶区，采季较短",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "shaanxi-05",
+    "name": "泾阳茯茶",
+    "provinceId": "shaanxi",
+    "province": "陕西",
+    "recognitionRegion": "陕西 · 咸阳泾阳",
+    "regionPath": [
+      "陕西",
+      "咸阳泾阳",
+      "泾阳县加工区"
+    ],
+    "majorTeaArea": "江北",
+    "category": "黑茶",
+    "categoryOriginal": "黑茶（茯砖）",
+    "level": "加工与商业节点",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "金花菌香、醇厚，理解西北茯砖体系",
+    "boundary": "历史上原料多来自南方；泾阳是加工/贸易节点",
+    "brands": [
+      "泾渭茯茶（经典1368）",
+      "益生源"
+    ],
+    "brandRole": "全国代表",
+    "priceMin": 100,
+    "priceMax": 500,
+    "priceNote": "2026年常规砖/饼/散茶折算；不含稀缺老茶、特殊仓储与收藏款",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/343662010\nhttps://zhuanlan.zhihu.com/p/343662010"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "shandong-01",
+    "name": "日照绿茶",
+    "provinceId": "shandong",
+    "province": "山东",
+    "recognitionRegion": "山东 · 日照",
+    "regionPath": [
+      "山东",
+      "日照",
+      "岚山/东港等"
+    ],
+    "majorTeaArea": "江北北缘",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "栗香高、滋味浓、耐泡，典型高纬度茶",
+    "boundary": "采季短、成本高，注意外地原料冒充",
+    "brands": [
+      "圣谷山",
+      "碧波",
+      "御青",
+      "浮来青"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 300,
+    "priceMax": 1200,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "shandong-02",
+    "name": "崂山绿茶",
+    "provinceId": "shandong",
+    "province": "山东",
+    "recognitionRegion": "山东 · 青岛崂山",
+    "regionPath": [
+      "山东",
+      "青岛崂山",
+      "崂山区"
+    ],
+    "majorTeaArea": "江北北缘",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "豌豆/栗香、汤感厚，高纬度海岸茶样本",
+    "boundary": "核心产区面积有限",
+    "brands": [
+      "万里江",
+      "晓阳春"
+    ],
+    "brandRole": "区域代表",
+    "priceMin": 350,
+    "priceMax": 1400,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "shandong-03",
+    "name": "泰山茶",
+    "provinceId": "shandong",
+    "province": "山东",
+    "recognitionRegion": "山东 · 泰安泰山",
+    "regionPath": [
+      "山东",
+      "泰安泰山",
+      "泰山周边"
+    ],
+    "majorTeaArea": "江北北缘",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶为主",
+    "level": "区域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "香高味浓，北方茶的另一种表达",
+    "boundary": "区域内也有红茶产品",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "shandong-04",
+    "name": "长清茶",
+    "provinceId": "shandong",
+    "province": "山东",
+    "recognitionRegion": "山东 · 济南长清",
+    "regionPath": [
+      "山东",
+      "济南长清",
+      "长清区"
+    ],
+    "majorTeaArea": "江北北缘",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "地方茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高纬度、小产区，适合与日照/崂山对照",
+    "boundary": "市场规模小，优先核验原料产地",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "gansu-01",
+    "name": "陇南绿茶",
+    "provinceId": "gansu",
+    "province": "甘肃",
+    "recognitionRegion": "甘肃 · 陇南",
+    "regionPath": [
+      "甘肃",
+      "陇南",
+      "文县/武都/康县"
+    ],
+    "majorTeaArea": "江北北缘",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "区域总品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "香高耐泡、滋味较浓，中国西北茶产区样本",
+    "boundary": "甘肃唯一成规模茶区，位于江北茶区北缘",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://gansu.gscn.com.cn/system/2017/01/04/011577272.shtml"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "gansu-02",
+    "name": "文县绿茶",
+    "provinceId": "gansu",
+    "province": "甘肃",
+    "recognitionRegion": "甘肃 · 陇南文县",
+    "regionPath": [
+      "甘肃",
+      "陇南文县",
+      "碧口/中庙/范坝等"
+    ],
+    "majorTeaArea": "江北北缘",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高山云雾、鲜嫩香醇，极具扩图价值",
+    "boundary": "是陇南绿茶大产区下的县域品牌",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 250,
+    "priceMax": 900,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://www.forestry.gov.cn/c/www/dfdt/575280.jhtml"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "gansu-03",
+    "name": "龙神茶",
+    "provinceId": "gansu",
+    "province": "甘肃",
+    "recognitionRegion": "甘肃 · 陇南康县",
+    "regionPath": [
+      "甘肃",
+      "陇南康县",
+      "阳坝龙神沟流域"
+    ],
+    "majorTeaArea": "江北北缘",
+    "category": "绿茶",
+    "categoryOriginal": "绿茶",
+    "level": "县域特色茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "栗香、醇爽，甘肃小众茶代表",
+    "boundary": "商品可得性低于文县绿茶",
+    "brands": [
+      "龙神"
+    ],
+    "brandRole": "小产区代表",
+    "priceMin": 150,
+    "priceMax": 650,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "http://cha123.cn/baike/3045.html\nhttps://zhuanlan.zhihu.com/p/27616385473"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "xizang-01",
+    "name": "林芝茶叶",
+    "provinceId": "xizang",
+    "province": "西藏",
+    "recognitionRegion": "西藏 · 林芝河谷",
+    "regionPath": [
+      "西藏",
+      "林芝河谷",
+      "波密/察隅/墨脱等"
+    ],
+    "majorTeaArea": "西南",
+    "category": "黑茶",
+    "categoryOriginal": "绿茶/红茶/黑茶",
+    "level": "区域总品牌",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "高海拔、低纬河谷风土，稀缺性与生态感突出",
+    "boundary": "产业规模小，产品标准仍在发展",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 400,
+    "priceMax": 1200,
+    "priceNote": "2026年常规砖/饼/散茶折算；不含稀缺老茶、特殊仓储与收藏款",
+    "sourceUrls": [
+      "http://tea.sstq.cn/b/news/tea/1321.html"
+    ],
+    "commercialSourceUrls": [
+      "https://zhuanlan.zhihu.com/p/343662010"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "xizang-02",
+    "name": "易贡茶",
+    "provinceId": "xizang",
+    "province": "西藏",
+    "recognitionRegion": "西藏 · 林芝波密",
+    "regionPath": [
+      "西藏",
+      "林芝波密",
+      "易贡茶场"
+    ],
+    "majorTeaArea": "西南",
+    "category": "黑茶",
+    "categoryOriginal": "绿茶/红茶/砖茶",
+    "level": "茶场与产区节点",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "雪域茶园、滋味清鲜，是独特边缘产区",
+    "boundary": "茶场品牌与区域茶名交织",
+    "brands": [
+      "林芝农垦易贡"
+    ],
+    "brandRole": "小产区代表",
+    "priceMin": 500,
+    "priceMax": 1500,
+    "priceNote": "2026年春茶常规品牌自饮款；不含头采、核心小产区极品和高端礼盒",
+    "sourceUrls": [
+      "http://cha123.cn/baike/3045.html"
+    ],
+    "commercialSourceUrls": [
+      "http://cha123.cn/baike/3045.html\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "taiwan-01",
+    "name": "文山包种茶",
+    "provinceId": "taiwan",
+    "province": "台湾",
+    "recognitionRegion": "台湾 · 北部文山",
+    "regionPath": [
+      "台湾",
+      "北部文山",
+      "新北坪林/石碇/深坑等"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶（轻发酵）",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "清扬花香、轻发酵，是台湾条形包种坐标",
+    "boundary": "文山为历史区域名，核心现多在坪林等地",
+    "brands": [
+      "王德传",
+      "林华泰",
+      "有记名茶"
+    ],
+    "brandRole": "台湾代表",
+    "priceMin": 500,
+    "priceMax": 1600,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=3781"
+    ],
+    "commercialSourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=5258\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "taiwan-02",
+    "name": "冻顶乌龙茶",
+    "provinceId": "taiwan",
+    "province": "台湾",
+    "recognitionRegion": "台湾 · 南投鹿谷",
+    "regionPath": [
+      "台湾",
+      "南投鹿谷",
+      "鹿谷乡冻顶山及周边"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶（焙香）",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "焙火香、醇厚回甘，传统台湾乌龙坐标",
+    "boundary": "工艺已扩展全台；原产仍指鹿谷",
+    "brands": [
+      "鹿谷乡农会",
+      "游山茶访",
+      "王德传"
+    ],
+    "brandRole": "台湾代表",
+    "priceMin": 600,
+    "priceMax": 1800,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=3784"
+    ],
+    "commercialSourceUrls": [
+      "https://www.afa.gov.tw/cht/index.php?act=download&ids=42882\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "taiwan-03",
+    "name": "阿里山高山茶",
+    "provinceId": "taiwan",
+    "province": "台湾",
+    "recognitionRegion": "台湾 · 嘉义大阿里山",
+    "regionPath": [
+      "台湾",
+      "嘉义大阿里山",
+      "梅山/竹崎/番路/阿里山"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "高山花香、甘甜，台湾高山茶入门坐标",
+    "boundary": "“高山茶”看海拔与产地，不是单一品种",
+    "brands": [
+      "阿里山乡农会",
+      "梅山乡农会"
+    ],
+    "brandRole": "产区代表",
+    "priceMin": 800,
+    "priceMax": 2200,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=4804"
+    ],
+    "commercialSourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=5258\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "taiwan-04",
+    "name": "梨山高山茶",
+    "provinceId": "taiwan",
+    "province": "台湾",
+    "recognitionRegion": "台湾 · 台中和平",
+    "regionPath": [
+      "台湾",
+      "台中和平",
+      "梨山茶区"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "高山产区茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "香气细、甜感与喉韵突出",
+    "boundary": "高价与稀缺导致冒产风险高",
+    "brands": [
+      "福寿山农场"
+    ],
+    "brandRole": "产区代表",
+    "priceMin": 1500,
+    "priceMax": 4000,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=5258"
+    ],
+    "commercialSourceUrls": [
+      "https://www.sunrisetea.tw/products/tea261d002\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "taiwan-05",
+    "name": "杉林溪茶",
+    "provinceId": "taiwan",
+    "province": "台湾",
+    "recognitionRegion": "台湾 · 南投竹山",
+    "regionPath": [
+      "台湾",
+      "南投竹山",
+      "杉林溪茶区"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶",
+    "level": "高山产区茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "清凉花香、汤感细腻，可与阿里山/梨山横评",
+    "boundary": "产区名称常被泛用",
+    "brands": [
+      "游山茶访"
+    ],
+    "brandRole": "产区代表",
+    "priceMin": 800,
+    "priceMax": 2200,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=5258"
+    ],
+    "commercialSourceUrls": [
+      "https://www.afa.gov.tw/cht/index.php?act=download&ids=42882\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "taiwan-06",
+    "name": "东方美人茶",
+    "provinceId": "taiwan",
+    "province": "台湾",
+    "recognitionRegion": "台湾 · 桃竹苗丘陵",
+    "regionPath": [
+      "台湾",
+      "桃竹苗丘陵",
+      "新竹北埔/峨眉、苗栗等"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶（重发酵）",
+    "level": "特色工艺茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "蜜糖/熟果香，小绿叶蝉着涎风味",
+    "boundary": "多产区存在；虫咬与制程共同决定风格",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 1000,
+    "priceMax": 3500,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=4748&print=Y"
+    ],
+    "commercialSourceUrls": [
+      "https://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "taiwan-07",
+    "name": "日月潭红茶",
+    "provinceId": "taiwan",
+    "province": "台湾",
+    "recognitionRegion": "台湾 · 南投鱼池",
+    "regionPath": [
+      "台湾",
+      "南投鱼池",
+      "鱼池乡/埔里周边"
+    ],
+    "majorTeaArea": "华南",
+    "category": "红茶",
+    "categoryOriginal": "红茶",
+    "level": "区域公用品牌",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "红玉品种可呈肉桂/薄荷样香，辨识度高",
+    "boundary": "日月潭是产区；红玉是品种（台茶18号）",
+    "brands": [
+      "鱼池乡农会",
+      "和菓森林 HUGOSUM"
+    ],
+    "brandRole": "台湾代表",
+    "priceMin": 500,
+    "priceMax": 1600,
+    "priceNote": "2026年常规品牌自饮款；不含古树单株、稀缺头采、陈年珍藏和重礼盒",
+    "sourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=5258"
+    ],
+    "commercialSourceUrls": [
+      "https://www.afa.gov.tw/cht/index.php?act=download&ids=42882\nhttps://clayandleaftea.com/collections/black-tea"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "taiwan-08",
+    "name": "木栅铁观音",
+    "provinceId": "taiwan",
+    "province": "台湾",
+    "recognitionRegion": "台湾 · 台北木栅",
+    "regionPath": [
+      "台湾",
+      "台北木栅",
+      "文山区木栅"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶（焙香）",
+    "level": "小产区工艺茶",
+    "fame": "小众探索",
+    "exploration": "C 重点扩图",
+    "flavorSummary": "重焙火、熟果与矿物感，可对比安溪铁观音",
+    "boundary": "同名品种在不同产区工艺风格不同",
+    "brands": [],
+    "brandRole": null,
+    "priceMin": 800,
+    "priceMax": 2200,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=4748&print=Y"
+    ],
+    "commercialSourceUrls": [
+      "https://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  },
+  {
+    "id": "taiwan-09",
+    "name": "台东红乌龙",
+    "provinceId": "taiwan",
+    "province": "台湾",
+    "recognitionRegion": "台湾 · 台东鹿野",
+    "regionPath": [
+      "台湾",
+      "台东鹿野",
+      "鹿野乡"
+    ],
+    "majorTeaArea": "华南",
+    "category": "乌龙茶",
+    "categoryOriginal": "乌龙茶（重发酵焙香）",
+    "level": "新兴特色茶",
+    "fame": "区域强牌",
+    "exploration": "B 进阶拓展",
+    "flavorSummary": "橙红汤色、熟果甜香，冷泡与热饮皆有趣",
+    "boundary": "现代研发茶类，产地证明以台东鹿野为核心",
+    "brands": [
+      "鹿野地区农会"
+    ],
+    "brandRole": "产区代表",
+    "priceMin": 500,
+    "priceMax": 1600,
+    "priceNote": "2026年常规品牌自饮款；不含单株、核心坑涧/顶级高山竞赛茶和老茶",
+    "sourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=5258"
+    ],
+    "commercialSourceUrls": [
+      "https://www.tbrs.gov.tw/ws.php?id=5258\nhttps://www.zhihu.com/tardis/bd/art/720762352"
+    ],
+    "originNote": null
+  }
+]

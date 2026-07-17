@@ -1,7 +1,8 @@
 import { geoMercator, geoPath } from "d3-geo";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORY_COLORS, CATEGORY_FILL_LIGHT, PROVINCE_BY_ADCODE, PROVINCE_BY_ID, TEA_BY_ID, TEA_PROVINCES } from "../data/provinces";
+import { resolveAtlasInk } from "../data/atlasInk";
 import { PROVINCE_REGION_NODES } from "../data/provinceRegions";
 import type { ChinaGeoJSON, Filters, ProvinceRegionNode, RegionNode, TeaCategory } from "../types";
 import { ChinoiserieDecor } from "./ChinoiserieDecor";
@@ -14,8 +15,6 @@ const NATIONAL_HEIGHT = 844;
 const VIEWPORT_WIDTH = 390;
 const MAX_PAN = 16;
 const MIN_PAN = VIEWPORT_WIDTH - NATIONAL_WIDTH - 16;
-/** 聚焦时省份略靠上，给产区名 + 茶名留出标注带 */
-const FOCUS_TARGET_Y = 228;
 
 const CATEGORY_ID: Record<TeaCategory, string> = {
   绿茶: "green",
@@ -97,8 +96,6 @@ export function ChinaTeaMap({
   const [introOffset, setIntroOffset] = useState(0);
   const [introDrifting, setIntroDrifting] = useState(false);
   const [mapRevealed, setMapRevealed] = useState(false);
-  const [introFillActive, setIntroFillActive] = useState(true);
-  const introFillPlayed = useRef(false);
   const introDriftPlayed = useRef(false);
   const pointerState = useRef<{ pointerId: number; startX: number; startPan: number } | null>(null);
   const didDrag = useRef(false);
@@ -106,6 +103,8 @@ export function ChinaTeaMap({
   const introStartTimer = useRef<number | null>(null);
   const introEndTimer = useRef<number | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
+  const mapWorldRef = useRef<HTMLDivElement>(null);
+  const panXRef = useRef(-252);
   const [regionLabelsReady, setRegionLabelsReady] = useState(false);
   const [serifFontReady, setSerifFontReady] = useState(false);
 
@@ -117,6 +116,15 @@ export function ChinaTeaMap({
     setIntroDrifting(false);
     setIntroOffset(0);
   }, []);
+
+  /** 纯 CSS transform，拖动时直写 DOM，避免每帧 setState 重绘整图 */
+  const writeMapTransform = useCallback((x: number, y: number, scale: number, animate: boolean) => {
+    const el = mapWorldRef.current;
+    if (!el) return;
+    const motionOk = animate && !reduceMotion;
+    el.style.transition = motionOk ? "transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+    el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+  }, [reduceMotion]);
 
   useEffect(() => () => {
     if (introStartTimer.current !== null) window.clearTimeout(introStartTimer.current);
@@ -152,7 +160,7 @@ export function ChinaTeaMap({
       return;
     }
     setRegionLabelsReady(false);
-    const timer = window.setTimeout(() => setRegionLabelsReady(true), 460);
+    const timer = window.setTimeout(() => setRegionLabelsReady(true), 320);
     return () => window.clearTimeout(timer);
   }, [selectedProvinceId, reduceMotion]);
 
@@ -167,20 +175,11 @@ export function ChinaTeaMap({
   useEffect(() => {
     if (!geoData || reduceMotion) {
       setMapRevealed(true);
-      setIntroFillActive(false);
-      introFillPlayed.current = true;
       return;
     }
     const timer = window.setTimeout(() => setMapRevealed(true), 40);
     return () => window.clearTimeout(timer);
   }, [geoData, reduceMotion]);
-
-  useEffect(() => {
-    if (!mapRevealed || introFillPlayed.current || reduceMotion) return;
-    introFillPlayed.current = true;
-    const timer = window.setTimeout(() => setIntroFillActive(false), 1100);
-    return () => window.clearTimeout(timer);
-  }, [mapRevealed, reduceMotion]);
 
   const provinceFeatures = useMemo(() => geoData?.features.filter((feature) => PROVINCE_BY_ADCODE.has(String(feature.properties.adcode))) ?? [], [geoData]);
   const nationalProjection = useMemo(() => {
@@ -225,15 +224,25 @@ export function ChinaTeaMap({
     for (const tea of matchingTeas) counts.set(tea!.provinceId, (counts.get(tea!.provinceId) ?? 0) + 1);
     return counts;
   }, [matchingTeas]);
-  const nonProvinceFilterActive = activeFilters.category !== "不限" || activeFilters.fame !== "不限" || activeFilters.brewPriceBand !== "all";
+  const categoryFilterActive = activeFilters.category !== "不限";
+  const nonProvinceFilterActive = categoryFilterActive || activeFilters.fame !== "不限" || activeFilters.brewPriceBand !== "all";
+  /** 仅全国漫游时用于暗淡非匹配省；着色与示意点过滤不依赖「是否已点省」 */
   const nationalFiltered = !selectedProvinceId && nonProvinceFilterActive;
   const categoryKey = activeFilters.category === "不限" ? "all" : activeFilters.category;
+
+  /** 当前生效填色茶类：有茶类筛选且该省有命中 → 用筛选色；否则用代表茶类 */
+  const displayCategory = useCallback((province: RegionNode | undefined, matches: number): TeaCategory | undefined => {
+    if (!province?.teaIds.length) return undefined;
+    if (categoryFilterActive && matches > 0) return activeFilters.category as TeaCategory;
+    return province.representativeCategory;
+  }, [activeFilters.category, categoryFilterActive]);
 
   useEffect(() => {
     if (!projected.length || didSetInitialPan.current) return;
     const hubei = projected.find((item) => item.province?.id === "hubei");
     const nextPan = clamp(VIEWPORT_WIDTH / 2 - (hubei?.center?.[0] ?? 442), MIN_PAN, MAX_PAN);
     didSetInitialPan.current = true;
+    panXRef.current = nextPan;
     setPanX(nextPan);
     if (reduceMotion || introDriftPlayed.current) {
       setIntroOffset(0);
@@ -252,33 +261,113 @@ export function ChinaTeaMap({
   const atRightEdge = panX <= MIN_PAN + 0.5;
 
   const selectedProjected = projected.find((item) => item.province?.id === selectedProvinceId);
+  const allRegionNodes = selectedProvinceId ? PROVINCE_REGION_NODES[selectedProvinceId] ?? [] : [];
+  /** 契约：筛选结果列表 ≡ 地图示意点。有非省筛选时只保留命中茶所属产区 */
+  const visibleRegionNodes = useMemo(() => {
+    if (!nonProvinceFilterActive) return allRegionNodes;
+    return allRegionNodes.filter((region) => region.teaIds.some((id) => matchingTeaIdSet.has(id)));
+  }, [allRegionNodes, matchingTeaIdSet, nonProvinceFilterActive]);
 
-  /** 单层方案：只缩放全国图，产区标注跟图同步，无第二投影层 */
+  /** 产区示意点锚：聚焦产区簇，而非省几何中心（甘肃等偏侧产区） */
+  const focusAnchorPoints = useMemo(() => {
+    if (!nationalProjection || !selectedProvinceId) return [] as Array<{ x: number; y: number }>;
+    return visibleRegionNodes.flatMap((region) => {
+      const point = nationalProjection(region.center);
+      return point ? [{ x: point[0], y: point[1] }] : [];
+    });
+  }, [nationalProjection, selectedProvinceId, visibleRegionNodes]);
+
+  /** 缩放到可见产区簇；为双行标注预留屏幕边距，保证落在浮层未遮盖带 */
   const nationalFocusTransform = useMemo(() => {
-    if (!selectedProjected?.center) return null;
-    const [[x0, y0], [x1, y1]] = selectedProjected.bounds;
-    const pw = Math.max(48, x1 - x0);
-    const ph = Math.max(48, y1 - y0);
-    const scale = clamp(Math.min((VIEWPORT_WIDTH * 0.72) / pw, (280) / ph), 1.85, 3.4);
-    const [cx, cy] = selectedProjected.center;
+    if (!selectedProjected) return null;
+    const [[px0, py0], [px1, py1]] = selectedProjected.bounds;
+    let cx: number;
+    let cy: number;
+    let bw: number;
+    let bh: number;
+
+    const bandTop = 88;
+    const bandBottom = panelOpen ? 392 : 520;
+    const bandHeight = bandBottom - bandTop;
+    const labelBudgetScreen = 48;
+
+    if (focusAnchorPoints.length > 0) {
+      const xs = focusAnchorPoints.map((point) => point.x);
+      const ys = focusAnchorPoints.map((point) => point.y);
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+      const spanX = Math.max(22, maxX - minX);
+      const spanY = Math.max(22, maxY - minY);
+      const padX = Math.max(36, spanX * 0.55);
+      const padY = Math.max(40, spanY * 0.55);
+      bw = spanX + padX * 2;
+      bh = spanY + padY * 2;
+      cx = (minX + maxX) / 2;
+      cy = (minY + maxY) / 2;
+    } else {
+      bw = Math.max(48, px1 - px0);
+      bh = Math.max(48, py1 - py0);
+      const mid = selectedProjected.center;
+      cx = mid?.[0] ?? (px0 + px1) / 2;
+      cy = mid?.[1] ?? (py0 + py1) / 2;
+    }
+
+    const viewH = Math.max(200, bandHeight - labelBudgetScreen);
+    const scale = clamp(Math.min((VIEWPORT_WIDTH * 0.84) / bw, viewH / bh), 1.85, 4.2);
+    const targetY = bandTop + bandHeight * 0.46;
     return {
       x: VIEWPORT_WIDTH / 2 - cx * scale,
-      y: FOCUS_TARGET_Y - cy * scale,
+      y: targetY - cy * scale,
       scale,
     };
-  }, [selectedProjected]);
+  }, [selectedProjected, focusAnchorPoints, panelOpen]);
 
   const focusScale = nationalFocusTransform?.scale ?? 1;
 
-  const regionNodes = selectedProvinceId ? PROVINCE_REGION_NODES[selectedProvinceId] ?? [] : [];
+  // 非拖动时同步 transform；拖动中由 pointer 直写 DOM，避免整树重绘闪烁
+  useEffect(() => {
+    if (isDragging) return;
+    const x = nationalFocusTransform?.x ?? panX + introOffset;
+    const y = nationalFocusTransform?.y ?? (panelOpen ? -116 : 0);
+    const scale = nationalFocusTransform?.scale ?? 1;
+    const animate = Boolean(nationalFocusTransform) || introDrifting || panelOpen;
+    if (introDrifting && !nationalFocusTransform) {
+      const el = mapWorldRef.current;
+      if (el) {
+        el.style.transition = reduceMotion ? "none" : "transform 2.1s linear";
+        el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      }
+      return;
+    }
+    writeMapTransform(x, y, scale, animate);
+  }, [
+    introDrifting,
+    introOffset,
+    isDragging,
+    nationalFocusTransform,
+    panX,
+    panelOpen,
+    reduceMotion,
+    writeMapTransform,
+  ]);
+
+  const selectedMatchCount = selectedProvinceId ? matchCountByProvince.get(selectedProvinceId) ?? 0 : 0;
+  const focusInk = useMemo(() => {
+    const category = displayCategory(selectedProjected?.province, selectedMatchCount);
+    return resolveAtlasInk(category);
+  }, [displayCategory, selectedMatchCount, selectedProjected?.province]);
+
   const projectedRegionNodes = useMemo(() => {
     if (!nationalProjection || !selectedProjected || !nationalFocusTransform) return [];
     void serifFontReady;
-    // 边界产区也显示；茶名兜底，避免副标题为空
-    const raw = regionNodes.flatMap((region) => {
+    const raw = visibleRegionNodes.flatMap((region) => {
       const point = nationalProjection(region.center);
       if (!point) return [];
-      const teaName = region.sublabel
+      const matchedTeaId = region.teaIds.find((id) => matchingTeaIdSet.has(id));
+      const teaName = (matchedTeaId ? TEA_BY_ID.get(matchedTeaId)?.name : undefined)
+        || region.sublabel
         || (region.teaIds[0] ? TEA_BY_ID.get(region.teaIds[0])?.name : "")
         || "";
       return [{
@@ -289,48 +378,33 @@ export function ChinaTeaMap({
     });
     if (!raw.length) return [];
 
-    // zoom 可视带 ∩ 省界外扩：文字不得飘出聚焦浮层
     const screenBand = {
-      left: 18,
-      right: VIEWPORT_WIDTH - 18,
+      left: 16,
+      right: VIEWPORT_WIDTH - 16,
       top: 88,
-      bottom: 405,
+      bottom: panelOpen ? 392 : 520,
     };
-    const screenBounds = screenBandToPlaceBounds(nationalFocusTransform, screenBand);
-    const [[bx0, by0], [bx1, by1]] = selectedProjected.bounds;
-    const pad = 18;
-    const placeBounds = {
-      minX: Math.max(screenBounds.minX, bx0 - pad),
-      maxX: Math.min(screenBounds.maxX, bx1 + pad),
-      minY: Math.max(screenBounds.minY, by0 - pad),
-      maxY: Math.min(screenBounds.maxY, by1 + pad),
-    };
-    // 相交过窄时退回纯屏幕带，避免 limits 倒置
-    if (placeBounds.minX >= placeBounds.maxX - 8 || placeBounds.minY >= placeBounds.maxY - 8) {
-      placeBounds.minX = screenBounds.minX;
-      placeBounds.maxX = screenBounds.maxX;
-      placeBounds.minY = screenBounds.minY;
-      placeBounds.maxY = screenBounds.maxY;
-    }
-
-    const maxLabelWidth = Math.max(64, Math.min(
-      120 / nationalFocusTransform.scale,
-      (placeBounds.maxX - placeBounds.minX) * 0.4,
-    ));
-    // 蒙顶山/雅安等近邻：按标签半宽推开示意点
-    const minDotGap = Math.max(24, 28 / nationalFocusTransform.scale);
+    const placeBounds = screenBandToPlaceBounds(nationalFocusTransform, screenBand);
 
     return layoutFocusRegionLabels(
       raw,
       { width: NATIONAL_WIDTH, height: NATIONAL_HEIGHT },
       {
         placeBounds,
-        maxLabelWidth,
+        maxLabelWidthScreen: 118,
+        focusScale: nationalFocusTransform.scale,
         showSublabel: true,
-        minDotGap,
       },
     );
-  }, [nationalFocusTransform, nationalProjection, regionNodes, selectedProjected, serifFontReady]);
+  }, [
+    matchingTeaIdSet,
+    nationalFocusTransform,
+    nationalProjection,
+    panelOpen,
+    selectedProjected,
+    serifFontReady,
+    visibleRegionNodes,
+  ]);
 
   const selectedProvince = selectedProvinceId ? PROVINCE_BY_ID.get(selectedProvinceId) : undefined;
   const mapLocked = Boolean(selectedProvinceId);
@@ -370,7 +444,6 @@ export function ChinaTeaMap({
     let nearestDot: { item: ProjectedRegion; distance: number } | undefined;
     let nearestLabel: { item: ProjectedRegion; distance: number } | undefined;
     for (const item of projectedRegionNodes) {
-      if (!item.region.teaIds.some((id) => matchingTeaIdSet.has(id))) continue;
       const pointDist = Math.hypot(item.x - x, item.y - y);
       if (!nearestDot || pointDist < nearestDot.distance) nearestDot = { item, distance: pointDist };
 
@@ -391,10 +464,7 @@ export function ChinaTeaMap({
 
   const provinceFill = (province: RegionNode | undefined, matches: number, scope: string) => {
     if (!province?.teaIds.length) return undefined;
-    if (nationalFiltered && matches > 0 && activeFilters.category !== "不限") {
-      return `url(#${scope}-atlas-${CATEGORY_ID[activeFilters.category]})`;
-    }
-    const category = province.representativeCategory;
+    const category = displayCategory(province, matches);
     if (category) return `url(#${scope}-atlas-${CATEGORY_ID[category]})`;
     return province.color ?? "#D8CFBE";
   };
@@ -402,13 +472,13 @@ export function ChinaTeaMap({
   return (
     <div
       ref={viewportRef}
-      className={`china-map-viewport ${selectedProvinceId ? "is-focused" : "is-roaming"} ${nationalFiltered ? "is-filtered" : ""} ${mapRevealed ? "is-revealed" : ""} ${introFillActive ? "is-intro-fill" : ""} ${panelOpen ? "is-panel-open" : ""}`}
+      className={`china-map-viewport ${selectedProvinceId ? "is-focused" : "is-roaming"} ${nationalFiltered ? "is-filtered" : ""} ${mapRevealed ? "is-revealed" : ""} ${isDragging ? "is-panning" : ""} ${panelOpen ? "is-panel-open" : ""}`}
       data-category={categoryKey}
       onClick={selectedProvinceId ? handleFocusedMapClick : undefined}
       onPointerDown={(event) => {
         if (mapLocked || event.button !== 0) return;
         cancelIntroDrift();
-        pointerState.current = { pointerId: event.pointerId, startX: event.clientX, startPan: panX };
+        pointerState.current = { pointerId: event.pointerId, startX: event.clientX, startPan: panXRef.current };
         didDrag.current = false;
         setIsDragging(false);
       }}
@@ -417,22 +487,31 @@ export function ChinaTeaMap({
         if (!pointer || pointer.pointerId !== event.pointerId || mapLocked) return;
         const delta = event.clientX - pointer.startX;
         const nextPan = clamp(pointer.startPan + delta, MIN_PAN, MAX_PAN);
-        if (Math.abs(delta) > 8) {
-          didDrag.current = true;
-          setIsDragging(true);
-          if (!event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.setPointerCapture(event.pointerId);
+        if (Math.abs(delta) <= 8) return;
+        didDrag.current = true;
+        if (!isDragging) setIsDragging(true);
+        if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+          event.currentTarget.setPointerCapture(event.pointerId);
         }
-        setPanX(nextPan);
+        panXRef.current = nextPan;
+        // 拖动只改 transform，不 setState，避免 SVG 每帧重绘闪白/漏色
+        const el = mapWorldRef.current;
+        if (el) {
+          el.style.transition = "none";
+          el.style.transform = `translate3d(${nextPan}px, ${panelOpen ? -116 : 0}px, 0) scale(1)`;
+        }
       }}
       onPointerUp={(event) => {
         if (pointerState.current?.pointerId !== event.pointerId) return;
         pointerState.current = null;
+        if (didDrag.current) setPanX(panXRef.current);
         setIsDragging(false);
         if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
         window.requestAnimationFrame(() => { didDrag.current = false; });
       }}
       onPointerCancel={() => {
         pointerState.current = null;
+        setPanX(panXRef.current);
         setIsDragging(false);
         didDrag.current = false;
       }}
@@ -446,41 +525,14 @@ export function ChinaTeaMap({
         </>
       ) : null}
 
-      <motion.div
-        key="national-map"
+      <div
+        ref={mapWorldRef}
         className={`national-map-world ${selectedProvinceId ? "is-zooming-focus" : ""}`}
-        initial={reduceMotion ? false : { opacity: 0, x: panX + introOffset, y: 0, scale: 1 }}
-        animate={
-          nationalFocusTransform
-            ? {
-                x: nationalFocusTransform.x,
-                y: nationalFocusTransform.y,
-                scale: nationalFocusTransform.scale,
-                opacity: 1,
-              }
-            : {
-                x: panX + introOffset,
-                y: panelOpen ? -116 : 0,
-                scale: 1,
-                opacity: 1,
-              }
-        }
-        transition={{
-          x: {
-            duration: isDragging || reduceMotion ? 0 : nationalFocusTransform ? 0.48 : introDrifting ? 2.1 : 0.42,
-            ease: introDrifting && !nationalFocusTransform ? "linear" : [0.22, 1, 0.36, 1],
-          },
-          y: {
-            duration: reduceMotion ? 0 : nationalFocusTransform ? 0.48 : 0.42,
-            ease: [0.22, 1, 0.36, 1],
-          },
-          scale: {
-            duration: reduceMotion ? 0 : nationalFocusTransform ? 0.48 : 0.42,
-            ease: [0.22, 1, 0.36, 1],
-          },
-          opacity: { duration: 0 },
+        style={{
+          transformOrigin: "0 0",
+          pointerEvents: selectedProvinceId ? "none" : "auto",
+          transform: `translate3d(${nationalFocusTransform?.x ?? panX + introOffset}px, ${nationalFocusTransform?.y ?? (panelOpen ? -116 : 0)}px, 0) scale(${nationalFocusTransform?.scale ?? 1})`,
         }}
-        style={{ transformOrigin: "0 0", pointerEvents: selectedProvinceId ? "none" : "auto" }}
       >
         <svg className="national-map-svg" viewBox={`0 0 ${NATIONAL_WIDTH} ${NATIONAL_HEIGHT}`} role="img" aria-label="中国茶叶省份地图">
           <MapPaintDefs categories={atlasCategories} scope="national" />
@@ -500,7 +552,7 @@ export function ChinaTeaMap({
           </defs>
 
               <g className="province-shapes" clipPath="url(#national-land-clip)">
-                {projected.map((item, index) => {
+                {projected.map((item) => {
                   const province = item.province;
                   const hasTea = Boolean(province?.teaIds.length);
                   const matches = province ? matchCountByProvince.get(province.id) ?? 0 : 0;
@@ -518,10 +570,7 @@ export function ChinaTeaMap({
                       <path
                         d={item.path}
                         className={`province-shape ${hasTea ? "has-tea" : "has-no-tea"} ${nationalFiltered && isMatch ? "has-filter-match" : ""} ${nationalFiltered && !isMatch ? "has-no-filter-match" : ""}`}
-                        style={{
-                          fill: hasTea ? fill : "#F3EEE4",
-                          "--awaken-delay": `${Math.min(720, index * 22)}ms`,
-                        } as React.CSSProperties}
+                        style={{ fill: hasTea ? fill : "#F3EEE4" }}
                         aria-hidden="true"
                       />
                       {hasTea && isMatch ? (
@@ -607,6 +656,7 @@ export function ChinaTeaMap({
                       y1={item.y}
                       x2={item.lineEndX}
                       y2={item.lineEndY}
+                      stroke={focusInk.line}
                     />
                   ) : null)}
                 </g>
@@ -621,12 +671,16 @@ export function ChinaTeaMap({
                   width: NATIONAL_WIDTH,
                   height: NATIONAL_HEIGHT,
                   ["--map-focus-scale" as string]: String(focusScale),
+                  ["--ink-dot" as string]: focusInk.dot,
+                  ["--ink-name" as string]: focusInk.name,
+                  ["--ink-sub" as string]: focusInk.sub,
                 }}
               >
                 {projectedRegionNodes.map((item) => {
                   const nodeMatches = item.region.teaIds.filter((id) => matchingTeaIdSet.has(id)).length;
                   const active = item.region.id === activeRegionId;
-                  const muted = Boolean(activeRegionId && !active) || (nonProvinceFilterActive && nodeMatches === 0);
+                  // 仅「已选中另一产区」时淡化；筛选未命中的点根本不进入 projectedRegionNodes
+                  const muted = Boolean(activeRegionId && !active);
                   return (
                     <div key={item.region.id} className={`region-node ${active ? "is-active" : ""} ${muted ? "is-muted" : ""}`}>
                       <span
@@ -640,14 +694,13 @@ export function ChinaTeaMap({
                         style={{
                           left: item.labelX,
                           top: item.labelY,
-                          width: item.labelWidth / focusScale,
-                          minHeight: item.labelHeight / focusScale,
+                          width: item.labelWidth,
+                          minHeight: item.labelHeight,
                           alignItems: item.labelAlign === "left" ? "flex-start" : "flex-end",
                           textAlign: item.labelAlign,
                         }}
-                        aria-label={`查看${item.region.name}产区，${nodeMatches}款符合条件的茶`}
+                        aria-label={`查看${item.region.name}产区，${nodeMatches || item.region.teaIds.length}款符合条件的茶`}
                         aria-pressed={active}
-                        disabled={!activeRegionId && nonProvinceFilterActive && nodeMatches === 0}
                         onClick={(event) => {
                           event.stopPropagation();
                           if (activeRegionId) onReturnProvince();
@@ -662,7 +715,7 @@ export function ChinaTeaMap({
                 })}
               </div>
             ) : null}
-      </motion.div>
+      </div>
     </div>
   );
 }

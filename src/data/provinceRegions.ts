@@ -141,8 +141,8 @@ const LOCATION_DEFINITIONS: LocationDefinition[] = [
   { id: "shandong-changqing", provinceId: "shandong", name: "长清", center: [116.75, 36.55], matches: ["济南长清"] },
 
   { id: "gansu-longnan", provinceId: "gansu", name: "陇南", center: [105.35, 33.54], matches: ["甘肃 · 陇南"] },
-  { id: "gansu-wenxian", provinceId: "gansu", name: "文县", center: [104.78, 32.93], matches: ["陇南文县"] },
-  { id: "gansu-kangxian", provinceId: "gansu", name: "康县", center: [105.63, 33.24], matches: ["陇南康县"] },
+  { id: "gansu-wenxian", provinceId: "gansu", name: "文县", center: [104.78, 32.93], matches: ["陇南文县", "甘肃 · 陇南文县"] },
+  { id: "gansu-kangxian", provinceId: "gansu", name: "康县", center: [105.63, 33.24], matches: ["陇南康县", "甘肃 · 陇南康县"] },
 
   { id: "xizang-linzhi", provinceId: "xizang", name: "林芝", center: [94.36, 29.65], matches: ["林芝河谷"] },
   { id: "xizang-bomi", provinceId: "xizang", name: "波密", center: [95.77, 29.86], matches: ["林芝波密"] },
@@ -158,15 +158,54 @@ const LOCATION_DEFINITIONS: LocationDefinition[] = [
   { id: "taiwan-luye", provinceId: "taiwan", name: "鹿野", center: [121.14, 22.91], matches: ["台东鹿野"] },
 ];
 
-function teasForLocation(location: LocationDefinition) {
-  const famePriority = { "全国高知名": 0, "区域强牌": 1, "小众探索": 2 } as const;
-  return TEAS
-    .filter((tea) => tea.provinceId === location.provinceId && location.matches.some((match) => tea.recognitionRegion.includes(match)))
-    .sort((a, b) => famePriority[a.fame] - famePriority[b.fame]);
+const famePriority = { "全国高知名": 0, "区域强牌": 1, "小众探索": 2 } as const;
+
+function normalizeRegionText(value: string) {
+  return value.replace(/\s/g, "");
 }
 
+/** 匹配分：更长、更靠完整后缀的命中优先，避免短前缀吞并县名 */
+function matchScore(teaRegion: string, match: string): number {
+  const region = normalizeRegionText(teaRegion);
+  const needle = normalizeRegionText(match);
+  if (!region || !needle) return 0;
+  if (region === needle) return 100000 + needle.length;
+  if (region.endsWith(needle)) return 50000 + needle.length;
+  if (region.includes(needle)) return 1000 + needle.length;
+  if (needle.includes(region)) return 100 + region.length;
+  return 0;
+}
+
+function bestLocationForTea(tea: (typeof TEAS)[number]): LocationDefinition | undefined {
+  let best: { location: LocationDefinition; score: number } | undefined;
+  for (const location of LOCATION_DEFINITIONS) {
+    if (location.provinceId !== tea.provinceId) continue;
+    let score = 0;
+    for (const match of location.matches) score = Math.max(score, matchScore(tea.recognitionRegion, match));
+    if (score <= 0) continue;
+    if (!best || score > best.score) best = { location, score };
+  }
+  return best?.location;
+}
+
+/** 每款茶只归属最具体的一个示意点，保证筛选列表与地图点一一对应 */
+const teasByLocationId = (() => {
+  const grouped = new Map<string, typeof TEAS>();
+  for (const tea of TEAS) {
+    const location = bestLocationForTea(tea);
+    if (!location) continue;
+    const list = grouped.get(location.id) ?? [];
+    list.push(tea);
+    grouped.set(location.id, list);
+  }
+  for (const list of grouped.values()) {
+    list.sort((a, b) => famePriority[a.fame] - famePriority[b.fame]);
+  }
+  return grouped;
+})();
+
 const nodes = LOCATION_DEFINITIONS.map<ProvinceRegionNode>((location) => {
-  const teas = teasForLocation(location);
+  const teas = teasByLocationId.get(location.id) ?? [];
   return {
     id: location.id,
     provinceId: location.provinceId,

@@ -272,7 +272,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="experience-shell">
+      <main className={`experience-shell ${explorerOpen || panel === "filters" ? "is-sheet-open" : "is-map-only"}`}>
         <section className={`app-frame ${explorerOpen || panel === "filters" ? "has-sheet" : ""}`} aria-label="茶叶地图，茶无上品 适口为珍">
           <ChinaTeaMap
             selectedProvinceId={selectedProvinceId}

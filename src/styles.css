@@ -41,8 +41,7 @@
 * { box-sizing: border-box; }
 html, body, #root {
   width: 100%; min-width: 320px; height: 100%; margin: 0; overflow: hidden;
-  /* 与列表同色，全面屏底栏不露异色缝 */
-  background: #fcf8f2;
+  background: var(--page-footer, #f7f2e8);
 }
 body {
   -webkit-text-size-adjust: 100%;
@@ -54,9 +53,13 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2
 
 .experience-shell {
   width: 100%; height: 100dvh; display: grid; place-items: center;
-  /* 不在外壳抠安全区：避免列表下方出现另一条底色 */
   padding: 0;
-  background: #fcf8f2;
+  /* 默认跟地图纸感底；开浮层后跟列表同色 —— 全面屏底栏不另造异色条 */
+  --page-footer: #e8dcc8;
+  background: var(--page-footer);
+}
+.experience-shell.is-sheet-open {
+  --page-footer: #fcf8f2;
 }
 
 .app-frame {
@@ -70,15 +73,19 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2
 .app-frame.has-sheet {
   background: #fcf8f2;
 }
-/* 全面屏 Home 指示条区域继续铺列表同色，视觉连成一块 */
-.app-frame.has-sheet::after {
+/* Home 指示条区域铺当前页脚色，与最下方内容连续 */
+.app-frame::after {
   content: "";
   position: absolute;
   z-index: 19;
   left: 0; right: 0; bottom: 0;
-  height: max(env(safe-area-inset-bottom, 0px), 16px);
-  background: #fcf8f2;
+  height: max(env(safe-area-inset-bottom, 0px), 14px);
+  background: var(--page-footer, #e8dcc8);
   pointer-events: none;
+}
+.app-frame.has-sheet::after {
+  /* 与壳层 --page-footer 同步，不另造底色 */
+  background: var(--page-footer, #fcf8f2);
 }
 
 /* —— Header：古典标题 × 现代 UI —— */
@@ -165,17 +172,27 @@ html.is-wechat .brand-lockup h1 {
 .china-map-viewport.is-panel-open .chinoiserie-decor,
 .china-map-viewport.is-focused .chinoiserie-decor { opacity: 0.03; }
 
-/* 切茶类：色块漫开过渡 */
+/* 切茶类：色块过渡；拖动/缩放时关掉，避免闪白与漏绘 */
 .china-map-viewport[data-category] .province-shape.has-tea {
-  transition: fill 320ms ease, fill-opacity 280ms ease, filter 300ms ease, stroke 260ms ease;
+  transition: fill 280ms ease, fill-opacity 220ms ease, stroke 220ms ease;
 }
-.china-map-viewport:not(.is-revealed) .national-map-world { filter: blur(1.2px); }
-.china-map-viewport.is-revealed .national-map-world { filter: none; transition: filter 0.85s ease; }
+.china-map-viewport.is-panning .province-shape,
+.china-map-viewport.is-focused .province-shape {
+  transition: none;
+}
+/* 整体淡入，禁止分省 blur（微信/低端机会一块块闪白） */
+.china-map-viewport:not(.is-revealed) .national-map-world { opacity: 0; }
+.china-map-viewport.is-revealed .national-map-world { opacity: 1; transition: opacity 0.35s ease; }
 
-.national-map-world { position: absolute; top: 0; left: 0; width: 1180px; height: 844px; transform-origin: 0 0; cursor: grab; will-change: transform; z-index: 1; }
+.national-map-world {
+  position: absolute; top: 0; left: 0; width: 1180px; height: 844px;
+  transform-origin: 0 0; cursor: grab; z-index: 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
 .national-map-world:active { cursor: grabbing; }
 .national-map-world.is-zooming-focus { cursor: default; }
-.province-shape-group.is-focus-dimmed { opacity: 1; transition: opacity 0.45s ease, filter 0.45s ease; }
+.province-shape-group.is-focus-dimmed { opacity: 1; }
 .province-shape-group.is-focus-dimmed .province-shape {
   fill: #ebe4d6 !important; fill-opacity: 1 !important;
   stroke: rgba(120, 108, 92, .16); stroke-width: .5;
@@ -183,13 +200,13 @@ html.is-wechat .brand-lockup h1 {
 }
 .province-shape-group.is-focus-dimmed .province-brush-overlay,
 .province-shape-group.is-focus-dimmed .province-contours { opacity: 0; }
-.province-shape-group.is-focus-target { opacity: 1; filter: saturate(1.05); transition: opacity 0.45s ease; }
+.province-shape-group.is-focus-target { opacity: 1; }
 .national-map-svg { display: block; width: 1180px; height: 844px; overflow: hidden; shape-rendering: geometricPrecision; }
+.china-map-viewport.is-panning .national-map-svg { shape-rendering: optimizeSpeed; }
 
 .province-shape {
   stroke: rgba(120, 88, 58, .34); stroke-width: .68; stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  transition: fill 280ms ease, stroke 260ms ease, opacity 260ms ease, filter 280ms ease;
 }
 .province-shape.has-no-tea {
   fill: #f3eee4 !important; fill-opacity: .55; stroke: rgba(120, 100, 80, .14); stroke-width: .48;
@@ -197,17 +214,15 @@ html.is-wechat .brand-lockup h1 {
 .province-shape.has-tea {
   fill-opacity: .78;
 }
-.china-map-viewport.is-intro-fill .province-shape.has-tea {
-  animation: ink-awaken .85s cubic-bezier(.22,1,.36,1) both;
-  animation-delay: var(--awaken-delay);
-}
-.province-brush-overlay { pointer-events: none; mix-blend-mode: multiply; opacity: .45; }
+.province-brush-overlay { pointer-events: none; opacity: .35; }
+.china-map-viewport.is-panning .province-brush-overlay,
+.china-map-viewport.is-focused .province-brush-overlay { display: none; }
 .province-shape.has-filter-match { fill-opacity: .86; stroke: rgba(90, 64, 42, .36); stroke-width: .68; }
 .province-shape.has-no-filter-match {
   fill: transparent !important; fill-opacity: 0; stroke: rgba(110, 95, 78, .14); stroke-width: .48; filter: none;
 }
 .china-map-viewport.is-filtered .province-shape.has-tea:not(.has-filter-match):not(.has-no-filter-match) {
-  filter: saturate(0.35) brightness(1.08); fill-opacity: .35;
+  fill-opacity: .38;
 }
 .province-hit-shape { fill: transparent; stroke: transparent; stroke-width: 13; pointer-events: all; cursor: pointer; vector-effect: non-scaling-stroke; outline: none; }
 .province-hit-shape:focus-visible { stroke: rgba(107, 83, 68, .75); stroke-width: 2; }
@@ -220,19 +235,19 @@ html.is-wechat .brand-lockup h1 {
 .province-contours.is-national .contour-line {
   fill: rgba(58, 48, 36, .03); stroke: none;
 }
-/* 高度色带：无描边，按层级叠加深，不抢标签 */
+/* 高度色带：中性暖褐，不抢茶类底色/墨色 */
 .focus-terrain-decor .terrain-band {
   stroke: none; pointer-events: none;
 }
-.focus-terrain-decor .terrain-band.is-level-0 { fill: rgba(62, 78, 56, .05); }
-.focus-terrain-decor .terrain-band.is-level-1 { fill: rgba(62, 78, 56, .08); }
-.focus-terrain-decor .terrain-band.is-level-2 { fill: rgba(52, 68, 48, .11); }
+.focus-terrain-decor .terrain-band.is-level-0 { fill: rgba(72, 58, 42, .045); }
+.focus-terrain-decor .terrain-band.is-level-1 { fill: rgba(72, 58, 42, .07); }
+.focus-terrain-decor .terrain-band.is-level-2 { fill: rgba(62, 48, 36, .1); }
 
-/* 官方省简称：视觉中心盖章，可溢出并由省界裁切 */
+/* 官方省简称：略提高对比，避免拖动/缩放时「看不见」 */
 .province-seal {
   text-anchor: middle; dominant-baseline: middle; pointer-events: none;
   font-family: var(--serif); font-weight: 600; letter-spacing: 0.02em;
-  fill: rgba(42, 36, 28, .16);
+  fill: rgba(42, 36, 28, .22);
 }
 
 .focus-province-watermark {
@@ -254,20 +269,16 @@ html.is-wechat .brand-lockup h1 {
   right: 0;
   background: linear-gradient(270deg, rgba(247, 242, 232, .72), rgba(247, 242, 232, 0));
 }
-@keyframes ink-awaken {
-  from { fill-opacity: .18; filter: blur(0.6px); }
-  to { fill-opacity: .78; filter: none; }
-}
 
 .map-dimmer { position: absolute; z-index: 9; inset: 0; pointer-events: none; background: var(--paper-warm); }
 
 /* —— 单层聚焦：产区标注挂在全国图坐标系内，与 zoom 同步 —— */
 .region-leader-layer line {
-  stroke: rgba(58, 78, 58, .42); stroke-width: .7; vector-effect: non-scaling-stroke;
+  stroke-width: .7; vector-effect: non-scaling-stroke;
   transition: opacity 220ms ease, stroke 220ms ease;
 }
-.region-leader-layer.has-selection line:not(.is-active) { opacity: .1; }
-.region-leader-layer line.is-active { stroke: rgba(42, 62, 44, .62); stroke-width: .95; }
+.region-leader-layer.has-selection line:not(.is-active) { opacity: .12; }
+.region-leader-layer line.is-active { stroke-width: .95; opacity: 1; }
 .province-region-layer { position: absolute; inset: 0; pointer-events: none; }
 .province-region-layer.is-on-national {
   inset: auto; left: 0; top: 0; z-index: 4;
@@ -278,14 +289,14 @@ html.is-wechat .brand-lockup h1 {
   to { opacity: 1; }
 }
 .region-node { transition: opacity 240ms ease; }
-/* 筛选未命中时仍可见示意点，避免「点不全」的错觉 */
+/* 仅「选中另一产区」时淡化；筛选未命中点不渲染 */
 .region-node.is-muted { opacity: .42; pointer-events: none; }
 .region-geo-dot {
   position: absolute; z-index: 2;
   width: calc(7px / var(--map-focus-scale, 1));
   height: calc(7px / var(--map-focus-scale, 1));
   border: 0; border-radius: 50%;
-  background: #3d4a36; box-shadow: none;
+  background: var(--ink-dot, #3d4a36); box-shadow: none;
   transform: translate(-50%, -50%); pointer-events: none;
   transition: background 240ms ease, box-shadow 240ms ease;
 }
@@ -293,13 +304,13 @@ html.is-wechat .brand-lockup h1 {
 .region-node.is-active .region-geo-dot {
   width: calc(10px / var(--map-focus-scale, 1));
   height: calc(10px / var(--map-focus-scale, 1));
-  background: #2a3828;
-  box-shadow: 0 0 0 calc(8px / var(--map-focus-scale, 1)) rgba(74, 108, 78, .16);
+  background: var(--ink-dot, #2a3828);
+  box-shadow: 0 0 0 calc(8px / var(--map-focus-scale, 1)) rgba(40, 28, 18, .14);
 }
 .region-label-button {
   position: absolute; z-index: 3; padding: 0; border: 0; border-radius: 0;
   display: flex; flex-direction: column; justify-content: center; gap: 2px;
-  color: var(--ink); background: transparent;
+  color: var(--ink-name, var(--ink)); background: transparent;
   transform: translate(-50%, -50%); cursor: pointer; pointer-events: auto;
   backdrop-filter: none;
   transition: opacity 240ms ease;
@@ -309,20 +320,22 @@ html.is-wechat .brand-lockup h1 {
 .region-label-button strong {
   max-width: none; overflow: visible; font-family: var(--serif);
   font-size: calc(12.5px / var(--map-focus-scale, 1)); font-weight: 700;
-  line-height: 1.15; letter-spacing: .03em; white-space: nowrap; color: #2a3828;
+  line-height: 1.15; letter-spacing: .03em; white-space: nowrap;
+  color: var(--ink-name, #2a3828);
 }
-/* 不用 text-stroke：叠字时会在微信里出现「蒙雅安」重影 */
 .region-label-button small {
-  max-width: none; overflow: visible; color: rgba(74, 88, 68, .78); font-family: var(--serif);
+  max-width: none; overflow: visible; font-family: var(--serif);
   font-size: calc(9px / var(--map-focus-scale, 1)); font-weight: 600;
   line-height: 1.2; letter-spacing: .02em; white-space: nowrap;
+  color: var(--ink-sub, rgba(74, 88, 68, .78));
 }
-.province-seal.is-focus-seal { fill: rgba(42, 36, 28, .07); }
+.province-seal.is-focus-seal { fill: rgba(42, 36, 28, .12); }
 .region-node.is-active .region-label-button {
   background: transparent; padding: 0;
 }
-.region-node.is-active .region-label-button strong { color: #1e2a1c; }
 .region-label-button:disabled { cursor: default; }
+.region-label-button:focus-visible { outline: none; box-shadow: none; }
+.region-label-button:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }
 .region-label-button:focus-visible { outline: none; box-shadow: none; }
 .region-label-button:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -575,5 +588,5 @@ html.is-wechat .tea-row h3 {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  .china-map-viewport:not(.is-revealed) .national-map-world { filter: none; }
+  .china-map-viewport:not(.is-revealed) .national-map-world { opacity: 1; }
 }

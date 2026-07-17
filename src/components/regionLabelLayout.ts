@@ -310,7 +310,7 @@ function separateDots(
   minGap: number,
 ) {
   const next = nodes.map((node) => ({ ...node }));
-  for (let pass = 0; pass < 12; pass += 1) {
+  for (let pass = 0; pass < 16; pass += 1) {
     let moved = false;
     for (let i = 0; i < next.length; i += 1) {
       for (let j = i + 1; j < next.length; j += 1) {
@@ -332,24 +332,34 @@ function separateDots(
 }
 
 /**
- * 聚焦标注逻辑（点 → 产区名+茶名 → 短引导线）：
- * 1. 示意点：地理坐标，过近则轻推开
- * 2. 文字卡片：产区名必显；有茶则茶名必显，挂在自己的点旁
- * 3. 引导线：点到卡片边缘，短距可见；优先选不交叉的方位
- * 4. 全部钳在 zoom 可视框内，避免飘到浮层外
+ * 聚焦标注（全局）：
+ * 量宽用屏幕像素，再 / focusScale 转成全国图层单位。
+ * 避免碰撞盒在放大后「虚大」，导致全局放不下、藏线、叠字。
+ *
+ * 关系：示意点 → 产区名+茶名卡片 → 短引导线；全部落在 zoom 可视框。
  */
 export function layoutFocusRegionLabels(
   inputNodes: Array<{ region: ProvinceRegionNode; x: number; y: number }>,
   frame: LayoutFrame,
   options: {
     placeBounds: PlaceBounds;
-    maxLabelWidth: number;
+    maxLabelWidthScreen: number;
+    focusScale: number;
     showSublabel?: boolean;
-    minDotGap?: number;
   },
 ): ProjectedRegion[] {
   const showSublabel = options.showSublabel ?? true;
-  const nodes = separateDots(inputNodes, Math.max(options.minDotGap ?? 22, 20));
+  const scale = Math.max(1.35, options.focusScale);
+  const px = (screenPx: number) => screenPx / scale;
+
+  const boxPad = px(10);
+  const dotClear = px(12);
+  const minLeader = px(10);
+  const maxLeader = px(72);
+  const minDotGap = px(22);
+  const labelGap = px(16);
+
+  const nodes = separateDots(inputNodes, minDotGap);
   const bounds = options.placeBounds;
   const allDots = nodes.map((node) => ({ x: node.x, y: node.y }));
 
@@ -362,19 +372,19 @@ export function layoutFocusRegionLabels(
   const results: ProjectedRegion[] = [];
 
   const buildOffsetsAround = (width: number, height: number) => {
-    const hx = width / 2 + MIN_LABEL_GAP;
-    const hy = height / 2 + MIN_LABEL_GAP;
+    const hx = width / 2 + labelGap;
+    const hy = height / 2 + labelGap;
     const offsets: Array<[number, number]> = [
-      [0, -hy], [0, -hy - 14], [0, -hy - 28],
-      [hx * 0.85, -hy * 0.75], [-hx * 0.85, -hy * 0.75],
+      [0, -hy], [0, -hy - px(10)], [0, -hy - px(20)],
+      [hx * 0.9, -hy * 0.8], [-hx * 0.9, -hy * 0.8],
       [hx, -hy * 0.35], [-hx, -hy * 0.35],
       [hx, 0], [-hx, 0],
       [hx, hy * 0.35], [-hx, hy * 0.35],
-      [hx * 0.75, hy * 0.7], [-hx * 0.75, hy * 0.7],
+      [hx * 0.8, hy * 0.7], [-hx * 0.8, hy * 0.7],
       [0, hy],
     ];
-    for (let ring = 1; ring <= 5; ring += 1) {
-      const r = MIN_LABEL_GAP + Math.max(width, height) / 2 + ring * 11;
+    for (let ring = 1; ring <= 6; ring += 1) {
+      const r = labelGap + Math.max(width, height) / 2 + ring * px(9);
       for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
         offsets.push([Math.cos(a) * r, Math.sin(a) * r]);
       }
@@ -383,15 +393,14 @@ export function layoutFocusRegionLabels(
   };
 
   for (const node of ordered) {
-    const sized = labelSize(node.region, showSublabel, options.maxLabelWidth, { keepSublabel: true });
-    let width = sized.width;
-    let height = sized.height;
-    const bandW = bounds.maxX - bounds.minX - 6;
-    const bandH = bounds.maxY - bounds.minY - 6;
-    if (bandW > 0) width = Math.min(width, Math.floor(bandW));
-    if (bandH > 0) height = Math.min(height, Math.floor(bandH));
+    const sized = labelSize(node.region, showSublabel, options.maxLabelWidthScreen, { keepSublabel: true });
     const showSub = Boolean(showSublabel && node.region.sublabel);
-    if (showSub) height = Math.max(height, 32);
+    let width = px(sized.width);
+    let height = px(showSub ? Math.max(sized.height, 30) : sized.height);
+    const bandW = bounds.maxX - bounds.minX - px(4);
+    const bandH = bounds.maxY - bounds.minY - px(4);
+    if (bandW > 0) width = Math.min(width, bandW);
+    if (bandH > 0) height = Math.min(height, bandH);
 
     const limits = centerLimits(width, height, bounds, frame);
     const offsets = buildOffsetsAround(width, height);
@@ -405,23 +414,22 @@ export function layoutFocusRegionLabels(
         const x = clamp(node.x + dx, limits.minX, limits.maxX);
         const y = clamp(node.y + dy, limits.minY, limits.maxY);
         const box = makeBox(x, y, width, height);
-        if (placedBoxes.some((placed) => boxesOverlap(box, placed, BOX_PADDING))) continue;
-        if (allDots.some((dot) => boxHitsDot(box, dot.x, dot.y, DOT_CLEARANCE))) continue;
+        if (placedBoxes.some((placed) => boxesOverlap(box, placed, boxPad))) continue;
+        if (allDots.some((dot) => boxHitsDot(box, dot.x, dot.y, dotClear))) continue;
 
         const [lineEndX, lineEndY] = nearestPointOnBox(node.x, node.y, box);
         const line = { x1: node.x, y1: node.y, x2: lineEndX, y2: lineEndY };
         const distance = Math.hypot(lineEndX - node.x, lineEndY - node.y);
-        if (distance < 10) continue;
+        if (distance < minLeader * 0.85) continue;
 
         const crosses = placedLines.some((placed) => segmentsCross(line, placed));
         if (crosses && !allowCross) continue;
 
         const score =
-          distance * 2.2
-          + (crosses ? 260 : 0)
-          + Math.abs(dx) * 0.05
-          + (dy > 0 ? 28 : 0)
-          + (Math.abs(x - node.x) < width * 0.2 && Math.abs(y - node.y) < height * 0.2 ? 200 : 0);
+          distance * 2.4
+          + (crosses ? 280 : 0)
+          + (dy > 0 ? 22 : 0)
+          + Math.abs(x - node.x) * 0.04;
 
         if (!best || score < best.score) best = { x, y, box, line, score };
       }
@@ -429,9 +437,8 @@ export function layoutFocusRegionLabels(
     }
 
     if (!best) {
-      // 兜底：仍落在可视框内，偏上方，再尽量避开已有框
       const x = clamp(node.x, limits.minX, limits.maxX);
-      const y = clamp(node.y - height / 2 - MIN_LABEL_GAP, limits.minY, limits.maxY);
+      const y = clamp(node.y - height / 2 - labelGap, limits.minY, limits.maxY);
       const box = makeBox(x, y, width, height);
       const [lineEndX, lineEndY] = nearestPointOnBox(node.x, node.y, box);
       best = {
@@ -445,7 +452,7 @@ export function layoutFocusRegionLabels(
 
     placedBoxes.push(best.box);
     const lineLen = Math.hypot(best.line.x2 - best.line.x1, best.line.y2 - best.line.y1);
-    if (lineLen > 10) placedLines.push(best.line);
+    if (lineLen >= minLeader) placedLines.push(best.line);
 
     results.push({
       region: node.region,
@@ -457,15 +464,13 @@ export function layoutFocusRegionLabels(
       labelHeight: height,
       lineEndX: best.line.x2,
       lineEndY: best.line.y2,
-      // 短引导线默认显示；仅当几乎贴点时隐藏
-      showLine: lineLen > 12 && lineLen < 110,
+      showLine: lineLen >= minLeader && lineLen <= maxLeader,
       labelAlign: best.x >= node.x ? "left" : "right",
       showSublabel: showSub,
     });
   }
 
-  // 末轮：若仍有框重叠，轻推并刷新引导线（不改左右全局排序，避免「蒙雅安」叠字）
-  for (let pass = 0; pass < 6; pass += 1) {
+  for (let pass = 0; pass < 14; pass += 1) {
     let moved = false;
     for (let i = 0; i < results.length; i += 1) {
       for (let j = i + 1; j < results.length; j += 1) {
@@ -473,16 +478,27 @@ export function layoutFocusRegionLabels(
         const b = results[j];
         const aBox = makeBox(a.labelX, a.labelY, a.labelWidth, a.labelHeight);
         const bBox = makeBox(b.labelX, b.labelY, b.labelWidth, b.labelHeight);
-        if (!boxesOverlap(aBox, bBox, BOX_PADDING - 2)) continue;
+        if (!boxesOverlap(aBox, bBox, boxPad)) continue;
         const aLimits = centerLimits(a.labelWidth, a.labelHeight, bounds, frame);
         const bLimits = centerLimits(b.labelWidth, b.labelHeight, bounds, frame);
-        const push = a.labelY <= b.labelY ? -1 : 1;
-        a.labelY = clamp(a.labelY + push * 12, aLimits.minY, aLimits.maxY);
-        b.labelY = clamp(b.labelY - push * 12, bLimits.minY, bLimits.maxY);
-        if (Math.abs(a.labelX - b.labelX) < 8) {
-          a.labelX = clamp(a.labelX - 10, aLimits.minX, aLimits.maxX);
-          b.labelX = clamp(b.labelX + 10, bLimits.minX, bLimits.maxX);
-        }
+        const pushY = a.labelY <= b.labelY ? -1 : 1;
+        const pushX = a.labelX <= b.labelX ? -1 : 1;
+        a.labelY = clamp(a.labelY + pushY * px(11), aLimits.minY, aLimits.maxY);
+        b.labelY = clamp(b.labelY - pushY * px(11), bLimits.minY, bLimits.maxY);
+        a.labelX = clamp(a.labelX + pushX * px(7), aLimits.minX, aLimits.maxX);
+        b.labelX = clamp(b.labelX - pushX * px(7), bLimits.minX, bLimits.maxX);
+        moved = true;
+      }
+      const item = results[i];
+      const limits = centerLimits(item.labelWidth, item.labelHeight, bounds, frame);
+      for (const dot of allDots) {
+        const box = makeBox(item.labelX, item.labelY, item.labelWidth, item.labelHeight);
+        if (!boxHitsDot(box, dot.x, dot.y, dotClear)) continue;
+        const awayX = item.labelX - dot.x;
+        const awayY = item.labelY - dot.y;
+        const len = Math.hypot(awayX, awayY) || 1;
+        item.labelX = clamp(item.labelX + (awayX / len) * px(10), limits.minX, limits.maxX);
+        item.labelY = clamp(item.labelY + (awayY / len) * px(10), limits.minY, limits.maxY);
         moved = true;
       }
     }
@@ -491,11 +507,68 @@ export function layoutFocusRegionLabels(
 
   for (const item of results) {
     refreshLeader(item);
-    const len = Math.hypot(item.lineEndX - item.x, item.lineEndY - item.y);
-    item.showLine = len > 12 && len < 110;
   }
 
-  // 交叉时改藏较长线，但先保证大多数线可见
+  // —— 引导线显隐（严格）——
+  // 孤立 + 点到字边 < 20px → 藏线（关系已清晰）
+  // 点簇/字簇含糊 → 强制显线；略超长则把字往点收，贴死则把字往外推
+  const hideGapMax = px(20);
+  const forceShowGapMin = px(10);
+  const maxLeaderAmbiguous = px(90);
+  const clusterDotR = px(42);
+  const clusterLabelR = px(46);
+
+  const isAmbiguous = (item: ProjectedRegion) => {
+    const nearDots = results.some((other) => (
+      other.region.id !== item.region.id
+      && Math.hypot(other.x - item.x, other.y - item.y) < clusterDotR
+    ));
+    const nearLabels = results.some((other) => (
+      other.region.id !== item.region.id
+      && Math.hypot(other.labelX - item.labelX, other.labelY - item.labelY) < clusterLabelR
+    ));
+    return nearDots || nearLabels;
+  };
+
+  for (const item of results) {
+    let edgeGap = Math.hypot(item.lineEndX - item.x, item.lineEndY - item.y);
+    const ambiguous = isAmbiguous(item);
+    if (!ambiguous) {
+      if (edgeGap > maxLeader) {
+        item.showLine = false;
+        continue;
+      }
+      // 孤立且很近：不画线
+      item.showLine = edgeGap > hideGapMax;
+      continue;
+    }
+
+    const limits = centerLimits(item.labelWidth, item.labelHeight, bounds, frame);
+    if (edgeGap < forceShowGapMin) {
+      // 簇内贴死：把卡片沿连线方向轻推，挤出最短可识别引导线
+      const awayX = item.labelX - item.x;
+      const awayY = item.labelY - item.y;
+      const len = Math.hypot(awayX, awayY) || 1;
+      const push = forceShowGapMin + px(4);
+      item.labelX = clamp(item.labelX + (awayX / len) * push, limits.minX, limits.maxX);
+      item.labelY = clamp(item.labelY + (awayY / len) * push, limits.minY, limits.maxY);
+      refreshLeader(item);
+      edgeGap = Math.hypot(item.lineEndX - item.x, item.lineEndY - item.y);
+    } else if (edgeGap > maxLeaderAmbiguous) {
+      // 簇内略超长：把字往点收，保证仍能画线
+      const towardX = item.x - item.labelX;
+      const towardY = item.y - item.labelY;
+      const len = Math.hypot(towardX, towardY) || 1;
+      const pull = edgeGap - maxLeader + px(4);
+      item.labelX = clamp(item.labelX + (towardX / len) * pull, limits.minX, limits.maxX);
+      item.labelY = clamp(item.labelY + (towardY / len) * pull, limits.minY, limits.maxY);
+      refreshLeader(item);
+      edgeGap = Math.hypot(item.lineEndX - item.x, item.lineEndY - item.y);
+    }
+    // 簇内：极短 stub 也比无线清晰；允许略长于孤立上限
+    item.showLine = edgeGap >= px(6) && edgeGap <= maxLeaderAmbiguous;
+  }
+
   for (let i = 0; i < results.length; i += 1) {
     for (let j = i + 1; j < results.length; j += 1) {
       const a = results[i];
@@ -505,11 +578,22 @@ export function layoutFocusRegionLabels(
         { x1: a.x, y1: a.y, x2: a.lineEndX, y2: a.lineEndY },
         { x1: b.x, y1: b.y, x2: b.lineEndX, y2: b.lineEndY },
       )) continue;
+      // 簇内交叉：优先保留，仅当明显更长才藏，避免「该画的线被交叉规则清掉」
       const lenA = Math.hypot(a.lineEndX - a.x, a.lineEndY - a.y);
       const lenB = Math.hypot(b.lineEndX - b.x, b.lineEndY - b.y);
+      const aAmb = isAmbiguous(a);
+      const bAmb = isAmbiguous(b);
+      if (aAmb && bAmb && Math.abs(lenA - lenB) < px(16)) continue;
       if (lenA >= lenB) a.showLine = false;
       else b.showLine = false;
     }
+  }
+
+  // 交叉规则可能误伤簇内线：再补回仍落在合法长度内的簇内引导线
+  for (const item of results) {
+    if (item.showLine || !isAmbiguous(item)) continue;
+    const edgeGap = Math.hypot(item.lineEndX - item.x, item.lineEndY - item.y);
+    if (edgeGap >= px(6) && edgeGap <= maxLeaderAmbiguous) item.showLine = true;
   }
 
   return results;

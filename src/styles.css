@@ -278,7 +278,8 @@ html.is-wechat .brand-lockup h1 {
   to { opacity: 1; }
 }
 .region-node { transition: opacity 240ms ease; }
-.region-node.is-muted { opacity: .16; pointer-events: none; }
+/* 筛选未命中时仍可见示意点，避免「点不全」的错觉 */
+.region-node.is-muted { opacity: .42; pointer-events: none; }
 .region-geo-dot {
   position: absolute; z-index: 2;
   width: calc(7px / var(--map-focus-scale, 1));

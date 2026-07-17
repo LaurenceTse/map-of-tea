@@ -6,7 +6,7 @@ import { PROVINCE_REGION_NODES } from "../data/provinceRegions";
 import type { ChinaGeoJSON, Filters, ProvinceRegionNode, RegionNode, TeaCategory } from "../types";
 import { ChinoiserieDecor } from "./ChinoiserieDecor";
 import { buildContourPaths, buildFocusTerrainDecor } from "./mapTerrain";
-import { finalizeFocusLabels, layoutRegionLabels, screenBandToPlaceBounds, type ProjectedRegion } from "./regionLabelLayout";
+import { layoutFocusRegionLabels, screenBandToPlaceBounds, type ProjectedRegion } from "./regionLabelLayout";
 import { findSealAnchor, type SealAnchor } from "./sealLayout";
 
 const NATIONAL_WIDTH = 1180;
@@ -14,8 +14,8 @@ const NATIONAL_HEIGHT = 844;
 const VIEWPORT_WIDTH = 390;
 const MAX_PAN = 16;
 const MIN_PAN = VIEWPORT_WIDTH - NATIONAL_WIDTH - 16;
-/** 聚焦时省份落在标题下、浮层上的可视中心 */
-const FOCUS_TARGET_Y = 250;
+/** 聚焦时省份略靠上，给产区名 + 茶名留出标注带 */
+const FOCUS_TARGET_Y = 228;
 
 const CATEGORY_ID: Record<TeaCategory, string> = {
   绿茶: "green",
@@ -273,37 +273,53 @@ export function ChinaTeaMap({
   const regionNodes = selectedProvinceId ? PROVINCE_REGION_NODES[selectedProvinceId] ?? [] : [];
   const projectedRegionNodes = useMemo(() => {
     if (!nationalProjection || !selectedProjected || !nationalFocusTransform) return [];
-    // serifFontReady：字体到位后再量宽布局，避免微信端先按系统回落字体排版再裁切
     void serifFontReady;
+    // 不过滤 geoContains：边界附近产区也必须显示示意点（否则四川峨眉等会丢点）
     const raw = regionNodes.flatMap((region) => {
-      if (!geoContains(selectedProjected.feature, region.center)) return [];
       const point = nationalProjection(region.center);
       return point ? [{ region, x: point[0], y: point[1] }] : [];
     });
-    // 标题下 / 列表上的可视带；布局阶段即硬约束，避免事后夹紧压到示意点
+    if (!raw.length) return [];
+
     const screenBand = {
-      left: 20,
-      right: VIEWPORT_WIDTH - 20,
-      top: 84,
-      bottom: 400,
+      left: 16,
+      right: VIEWPORT_WIDTH - 16,
+      top: 86,
+      bottom: 418,
     };
-    const placeBounds = screenBandToPlaceBounds(nationalFocusTransform, screenBand);
-    const maxLabelWidth = Math.max(52, Math.min(
-      (screenBand.right - screenBand.left) * 0.36 / nationalFocusTransform.scale,
-      (placeBounds.maxX - placeBounds.minX) * 0.42,
+    const screenBounds = screenBandToPlaceBounds(nationalFocusTransform, screenBand);
+    const xs = raw.map((node) => node.x);
+    const ys = raw.map((node) => node.y);
+    // 标注框必须包住示意点上方，禁止把文字拽到远离点的屏幕中带
+    const placeBounds = {
+      minX: screenBounds.minX,
+      maxX: screenBounds.maxX,
+      minY: screenBounds.minY,
+      maxY: Math.min(
+        screenBounds.maxY,
+        Math.max(...ys) + 24,
+      ),
+    };
+    // 保证点上方至少有一段可标空间
+    const minLabelCeiling = Math.min(...ys) - 8;
+    if (placeBounds.maxY < minLabelCeiling) placeBounds.maxY = Math.min(screenBounds.maxY, minLabelCeiling + 96);
+
+    const maxLabelWidth = Math.max(56, Math.min(
+      (screenBand.right - screenBand.left) * 0.42 / nationalFocusTransform.scale,
+      (placeBounds.maxX - placeBounds.minX) * 0.48,
     ));
-    const frame = { width: NATIONAL_WIDTH, height: NATIONAL_HEIGHT };
-    // 聚焦只显示产区名，副标题茶名改由列表承载，大幅降低撞点与出屏
-    const laidOut = layoutRegionLabels(
+    const minDotGap = Math.max(12, 14 / nationalFocusTransform.scale);
+
+    return layoutFocusRegionLabels(
       raw,
-      selectedProjected.feature,
-      nationalProjection,
-      selectedProjected.bounds,
-      false,
-      frame,
-      { maxLabelWidth, placeBounds },
+      { width: NATIONAL_WIDTH, height: NATIONAL_HEIGHT },
+      {
+        placeBounds,
+        maxLabelWidth,
+        showSublabel: true,
+        minDotGap,
+      },
     );
-    return finalizeFocusLabels(laidOut, raw, nationalFocusTransform, screenBand, frame);
   }, [nationalFocusTransform, nationalProjection, regionNodes, selectedProjected, serifFontReady]);
 
   const selectedProvince = selectedProvinceId ? PROVINCE_BY_ID.get(selectedProvinceId) : undefined;

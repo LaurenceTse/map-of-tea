@@ -300,44 +300,149 @@ export function screenBandToPlaceBounds(
   };
 }
 
-/** 聚焦后最终钳制：保屏内 + 再推离示意点 */
-export function finalizeFocusLabels(
-  items: ProjectedRegion[],
-  nodes: Array<{ x: number; y: number }>,
-  focus: { x: number; y: number; scale: number },
-  screen: { left: number; top: number; right: number; bottom: number },
-  frame: LayoutFrame,
+/** 重叠示意点轻微推开，避免叠成一个点看起来「不全」 */
+function separateDots(
+  nodes: Array<{ region: ProvinceRegionNode; x: number; y: number }>,
+  minGap: number,
 ) {
-  const placeBounds = screenBandToPlaceBounds(focus, screen);
-  for (const item of items) {
-    const limits = centerLimits(item.labelWidth, item.labelHeight, placeBounds, frame);
-    if (limits.minX <= limits.maxX) item.labelX = clamp(item.labelX, limits.minX, limits.maxX);
-    if (limits.minY <= limits.maxY) item.labelY = clamp(item.labelY, limits.minY, limits.maxY);
-    refreshLeader(item);
-  }
-  resolveOverlaps(items, nodes, frame, placeBounds);
-
-  // 仍压点则沿远离方向再推一轮（允许略牺牲理想间距，绝不压点）
-  for (const item of items) {
-    const limits = centerLimits(item.labelWidth, item.labelHeight, placeBounds, frame);
-    for (let attempt = 0; attempt < 12; attempt += 1) {
-      const box = makeBox(item.labelX, item.labelY, item.labelWidth, item.labelHeight);
-      const hitter = nodes.find((node) => boxHitsDot(box, node.x, node.y, DOT_CLEARANCE));
-      if (!hitter) break;
-      const awayX = item.labelX - hitter.x;
-      const awayY = item.labelY - hitter.y;
-      const len = Math.hypot(awayX, awayY) || 1;
-      const nextX = item.labelX + (awayX / len) * 16;
-      const nextY = item.labelY + (awayY / len) * 16;
-      item.labelX = clamp(nextX, limits.minX, limits.maxX);
-      item.labelY = clamp(nextY, limits.minY, limits.maxY);
-      // 若夹在边界仍压点：缩短标签宽度（去掉副标题已在上游处理），再偏一侧
-      if (attempt > 6) {
-        item.labelX = clamp(item.labelX + (item.labelX >= hitter.x ? 8 : -8), limits.minX, limits.maxX);
+  const next = nodes.map((node) => ({ ...node }));
+  for (let pass = 0; pass < 12; pass += 1) {
+    let moved = false;
+    for (let i = 0; i < next.length; i += 1) {
+      for (let j = i + 1; j < next.length; j += 1) {
+        const dx = next[j].x - next[i].x;
+        const dy = next[j].y - next[i].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist >= minGap) continue;
+        const push = (minGap - (dist || 0.01)) / 2;
+        const ux = dist < 1e-6 ? 1 : dx / dist;
+        const uy = dist < 1e-6 ? 0 : dy / dist;
+        next[i] = { ...next[i], x: next[i].x - ux * push, y: next[i].y - uy * push };
+        next[j] = { ...next[j], x: next[j].x + ux * push, y: next[j].y + uy * push };
+        moved = true;
       }
-      refreshLeader(item);
+    }
+    if (!moved) break;
+  }
+  return next;
+}
+
+/**
+ * 聚焦专用布局：保左右序 → 短引导线不交叉 → 文字贴着自己的点。
+ * 不再把标签整体拽到屏幕中带（那是射线乱交叉的根因）。
+ */
+export function layoutFocusRegionLabels(
+  inputNodes: Array<{ region: ProvinceRegionNode; x: number; y: number }>,
+  frame: LayoutFrame,
+  options: {
+    placeBounds: PlaceBounds;
+    maxLabelWidth: number;
+    showSublabel?: boolean;
+    minDotGap?: number;
+  },
+): ProjectedRegion[] {
+  const showSublabel = options.showSublabel ?? true;
+  const nodes = separateDots(inputNodes, options.minDotGap ?? 16);
+  const bounds = options.placeBounds;
+
+  const items: ProjectedRegion[] = nodes.map((node) => {
+    const sized = labelSize(node.region, showSublabel, options.maxLabelWidth);
+    let width = sized.width;
+    let height = sized.height;
+    const bandW = bounds.maxX - bounds.minX - 4;
+    const bandH = bounds.maxY - bounds.minY - 4;
+    if (bandW > 0) width = Math.min(width, Math.floor(bandW));
+    if (bandH > 0) height = Math.min(height, Math.floor(bandH));
+    return {
+      region: node.region,
+      x: node.x,
+      y: node.y,
+      labelX: node.x,
+      labelY: node.y,
+      labelWidth: width,
+      labelHeight: height,
+      lineEndX: node.x,
+      lineEndY: node.y,
+      showLine: false,
+      labelAlign: "left" as const,
+      showSublabel: sized.showSub,
+    };
+  });
+
+  items.sort((a, b) => a.x - b.x || a.y - b.y);
+
+  for (const item of items) {
+    const limits = centerLimits(item.labelWidth, item.labelHeight, bounds, frame);
+    if (limits.minX > limits.maxX || limits.minY > limits.maxY) continue;
+    const gap = MIN_LABEL_GAP + 2;
+    const preferY = item.y - gap - item.labelHeight / 2;
+    item.labelX = clamp(item.x, limits.minX, limits.maxX);
+    item.labelY = clamp(preferY, limits.minY, limits.maxY);
+    // 上方空间不够：改到点的外侧，仍保持短距
+    if (item.labelY > item.y - gap * 0.75) {
+      const side = item.x <= (bounds.minX + bounds.maxX) / 2 ? 1 : -1;
+      item.labelX = clamp(item.x + side * (item.labelWidth / 2 + gap), limits.minX, limits.maxX);
+      item.labelY = clamp(item.y - item.labelHeight * 0.15, limits.minY, limits.maxY);
     }
   }
+
+  // 强制标签左右序与示意点一致，从根上消灭交叉
+  for (let pass = 0; pass < 14; pass += 1) {
+    let moved = false;
+    for (let i = 0; i < items.length - 1; i += 1) {
+      const a = items[i];
+      const b = items[i + 1];
+      const aLimits = centerLimits(a.labelWidth, a.labelHeight, bounds, frame);
+      const bLimits = centerLimits(b.labelWidth, b.labelHeight, bounds, frame);
+      const minSep = a.labelWidth / 2 + b.labelWidth / 2 + BOX_PADDING;
+      if (b.labelX - a.labelX >= minSep) continue;
+      const mid = (a.labelX + b.labelX) / 2;
+      a.labelX = clamp(mid - minSep / 2, aLimits.minX, aLimits.maxX);
+      b.labelX = clamp(mid + minSep / 2, bLimits.minX, bLimits.maxX);
+      if (b.labelX - a.labelX < minSep - 0.5) {
+        a.labelY = clamp(a.labelY - 10, aLimits.minY, aLimits.maxY);
+        b.labelY = clamp(b.labelY + 6, bLimits.minY, bLimits.maxY);
+      }
+      moved = true;
+    }
+    if (!moved) break;
+  }
+
+  resolveOverlaps(items, items.map((item) => ({ x: item.x, y: item.y })), frame, bounds);
+
+  for (let i = 0; i < items.length - 1; i += 1) {
+    if (items[i].labelX > items[i + 1].labelX) {
+      const swap = items[i].labelX;
+      items[i].labelX = items[i + 1].labelX;
+      items[i + 1].labelX = swap;
+    }
+  }
+
+  for (const item of items) refreshLeader(item);
+
+  // 仍交叉则隐藏较长的那根线（点旁文字仍可读）
+  for (let i = 0; i < items.length; i += 1) {
+    for (let j = i + 1; j < items.length; j += 1) {
+      const a = items[i];
+      const b = items[j];
+      if (!a.showLine || !b.showLine) continue;
+      const cross = segmentsCross(
+        { x1: a.x, y1: a.y, x2: a.lineEndX, y2: a.lineEndY },
+        { x1: b.x, y1: b.y, x2: b.lineEndX, y2: b.lineEndY },
+      );
+      if (!cross) continue;
+      const lenA = Math.hypot(a.lineEndX - a.x, a.lineEndY - a.y);
+      const lenB = Math.hypot(b.lineEndX - b.x, b.lineEndY - b.y);
+      if (lenA >= lenB) a.showLine = false;
+      else b.showLine = false;
+    }
+  }
+
+  for (const item of items) {
+    const len = Math.hypot(item.lineEndX - item.x, item.lineEndY - item.y);
+    if (len > 88) item.showLine = false;
+  }
+
   return items;
 }
 

@@ -1,21 +1,21 @@
 import { geoContains, geoMercator, geoPath } from "d3-geo";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORY_COLORS, CATEGORY_FILL_LIGHT, PROVINCE_BY_ADCODE, PROVINCE_BY_ID, TEA_BY_ID, TEA_PROVINCES } from "../data/provinces";
 import { PROVINCE_REGION_NODES } from "../data/provinceRegions";
 import type { ChinaGeoJSON, Filters, ProvinceRegionNode, RegionNode, TeaCategory } from "../types";
 import { ChinoiserieDecor } from "./ChinoiserieDecor";
 import { buildContourPaths, buildFocusTerrainDecor } from "./mapTerrain";
-import { layoutRegionLabels, type ProjectedRegion } from "./regionLabelLayout";
+import { clampLabelsToScreenBand, layoutRegionLabels, type ProjectedRegion } from "./regionLabelLayout";
 import { findSealAnchor, type SealAnchor } from "./sealLayout";
 
 const NATIONAL_WIDTH = 1180;
 const NATIONAL_HEIGHT = 844;
 const VIEWPORT_WIDTH = 390;
-const FOCUS_WIDTH = 390;
-const FOCUS_HEIGHT = 360;
 const MAX_PAN = 16;
 const MIN_PAN = VIEWPORT_WIDTH - NATIONAL_WIDTH - 16;
+/** 聚焦时省份落在标题下、浮层上的可视中心 */
+const FOCUS_TARGET_Y = 250;
 
 const CATEGORY_ID: Record<TeaCategory, string> = {
   绿茶: "green",
@@ -105,11 +105,9 @@ export function ChinaTeaMap({
   const didSetInitialPan = useRef(false);
   const introStartTimer = useRef<number | null>(null);
   const introEndTimer = useRef<number | null>(null);
-  const focusStageRef = useRef<HTMLDivElement>(null);
-  /** 视觉聚焦 id：退出时先让全国图显形再松开，避免 opacity 0 造成卡顿 */
-  const [visualFocusId, setVisualFocusId] = useState<string | undefined>();
-  const [nationalMapOpacity, setNationalMapOpacity] = useState(1);
-  const focusHandOffTimer = useRef<number | null>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [regionLabelsReady, setRegionLabelsReady] = useState(false);
+  const [serifFontReady, setSerifFontReady] = useState(false);
 
   const cancelIntroDrift = useCallback(() => {
     if (introStartTimer.current !== null) window.clearTimeout(introStartTimer.current);
@@ -123,50 +121,39 @@ export function ChinaTeaMap({
   useEffect(() => () => {
     if (introStartTimer.current !== null) window.clearTimeout(introStartTimer.current);
     if (introEndTimer.current !== null) window.clearTimeout(introEndTimer.current);
-    if (focusHandOffTimer.current !== null) window.clearTimeout(focusHandOffTimer.current);
   }, []);
 
-  /** 进入：全国图先 zoom 再交棒；退出：先显形全国图再 zoom-out，消除空帧卡顿 */
   useEffect(() => {
-    if (focusHandOffTimer.current !== null) {
-      window.clearTimeout(focusHandOffTimer.current);
-      focusHandOffTimer.current = null;
+    let cancelled = false;
+    const markReady = () => { if (!cancelled) setSerifFontReady(true); };
+    if (typeof document === "undefined" || !document.fonts) {
+      markReady();
+      return () => { cancelled = true; };
     }
+    Promise.all([
+      document.fonts.load('700 13px "Noto Serif SC"'),
+      document.fonts.load('600 13px "Noto Serif SC"'),
+    ]).then(markReady).catch(markReady);
+    document.fonts.ready.then(markReady).catch(markReady);
+    const fallback = window.setTimeout(markReady, 1800);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(fallback);
+    };
+  }, []);
 
-    if (selectedProvinceId) {
-      setVisualFocusId(selectedProvinceId);
-      setNationalMapOpacity(1);
-      if (reduceMotion) {
-        setNationalMapOpacity(0);
-        return;
-      }
-      focusHandOffTimer.current = window.setTimeout(() => {
-        setNationalMapOpacity(0);
-        focusHandOffTimer.current = null;
-      }, 360);
-      return () => {
-        if (focusHandOffTimer.current !== null) {
-          window.clearTimeout(focusHandOffTimer.current);
-          focusHandOffTimer.current = null;
-        }
-      };
-    }
-
-    setNationalMapOpacity(1);
-    if (reduceMotion) {
-      setVisualFocusId(undefined);
+  useEffect(() => {
+    if (!selectedProvinceId) {
+      setRegionLabelsReady(false);
       return;
     }
-    focusHandOffTimer.current = window.setTimeout(() => {
-      setVisualFocusId(undefined);
-      focusHandOffTimer.current = null;
-    }, 32);
-    return () => {
-      if (focusHandOffTimer.current !== null) {
-        window.clearTimeout(focusHandOffTimer.current);
-        focusHandOffTimer.current = null;
-      }
-    };
+    if (reduceMotion) {
+      setRegionLabelsReady(true);
+      return;
+    }
+    setRegionLabelsReady(false);
+    const timer = window.setTimeout(() => setRegionLabelsReady(true), 460);
+    return () => window.clearTimeout(timer);
   }, [selectedProvinceId, reduceMotion]);
 
   useEffect(() => {
@@ -264,97 +251,88 @@ export function ChinaTeaMap({
   const atLeftEdge = panX >= MAX_PAN - 0.5;
   const atRightEdge = panX <= MIN_PAN + 0.5;
 
-  const selectedProjected = projected.find((item) => item.province?.id === visualFocusId);
-  const focusProjection = useMemo(() => selectedProjected ? geoMercator().fitExtent([[30, 24], [360, 330]], selectedProjected.feature) : undefined, [selectedProjected]);
-  const focusPath = useMemo(() => focusProjection ? geoPath(focusProjection) : undefined, [focusProjection]);
-  const focusedProvincePaths = useMemo(() => {
-    if (!focusPath) return [];
-    return provinceFeatures.map((feature) => ({
-      feature,
-      province: PROVINCE_BY_ADCODE.get(String(feature.properties.adcode)),
-      path: focusPath(feature) ?? "",
-      bounds: focusPath.bounds(feature) as [[number, number], [number, number]],
-      center: (() => {
-        const c = focusPath.centroid(feature);
-        return Number.isFinite(c[0]) && Number.isFinite(c[1]) ? c as [number, number] : undefined;
-      })(),
-    }));
-  }, [focusPath, provinceFeatures]);
+  const selectedProjected = projected.find((item) => item.province?.id === selectedProvinceId);
 
-  /** 全国图缩放平移到选中省（由 visualFocusId 驱动，保证退出时可从缩放位 zoom-out） */
+  /** 单层方案：只缩放全国图，产区标注跟图同步，无第二投影层 */
   const nationalFocusTransform = useMemo(() => {
     if (!selectedProjected?.center) return null;
     const [[x0, y0], [x1, y1]] = selectedProjected.bounds;
     const pw = Math.max(48, x1 - x0);
     const ph = Math.max(48, y1 - y0);
-    const scale = clamp(Math.min((FOCUS_WIDTH * 0.78) / pw, (FOCUS_HEIGHT * 0.78) / ph), 1.85, 3.6);
+    const scale = clamp(Math.min((VIEWPORT_WIDTH * 0.72) / pw, (280) / ph), 1.85, 3.4);
     const [cx, cy] = selectedProjected.center;
-    const targetX = VIEWPORT_WIDTH / 2;
-    const targetY = 82 + FOCUS_HEIGHT / 2;
     return {
-      x: targetX - cx * scale,
-      y: targetY - cy * scale,
+      x: VIEWPORT_WIDTH / 2 - cx * scale,
+      y: FOCUS_TARGET_Y - cy * scale,
       scale,
     };
   }, [selectedProjected]);
 
-  const regionNodes = visualFocusId ? PROVINCE_REGION_NODES[visualFocusId] ?? [] : [];
+  const focusScale = nationalFocusTransform?.scale ?? 1;
+
+  const regionNodes = selectedProvinceId ? PROVINCE_REGION_NODES[selectedProvinceId] ?? [] : [];
   const projectedRegionNodes = useMemo(() => {
-    if (!focusProjection || !focusPath || !selectedProjected) return [];
+    if (!nationalProjection || !selectedProjected || !nationalFocusTransform) return [];
+    // serifFontReady：字体到位后再量宽布局，避免微信端先按系统回落字体排版再裁切
+    void serifFontReady;
     const raw = regionNodes.flatMap((region) => {
       if (!geoContains(selectedProjected.feature, region.center)) return [];
-      const point = focusProjection(region.center);
+      const point = nationalProjection(region.center);
       return point ? [{ region, x: point[0], y: point[1] }] : [];
     });
-    return layoutRegionLabels(
+    const maxLabelWidth = Math.max(56, (VIEWPORT_WIDTH * 0.4) / nationalFocusTransform.scale);
+    const laidOut = layoutRegionLabels(
       raw,
       selectedProjected.feature,
-      focusProjection,
-      focusPath.bounds(selectedProjected.feature) as [[number, number], [number, number]],
+      nationalProjection,
+      selectedProjected.bounds,
       true,
+      { width: NATIONAL_WIDTH, height: NATIONAL_HEIGHT },
+      { maxLabelWidth },
     );
-  }, [focusPath, focusProjection, regionNodes, selectedProjected]);
+    // 夹进标题下、浮层上的可视带，避免标注飞出左右屏外
+    return clampLabelsToScreenBand(laidOut, nationalFocusTransform, {
+      left: 16,
+      right: VIEWPORT_WIDTH - 16,
+      top: 78,
+      bottom: 390,
+    });
+  }, [nationalFocusTransform, nationalProjection, regionNodes, selectedProjected, serifFontReady]);
 
-  const selectedProvince = visualFocusId ? PROVINCE_BY_ID.get(visualFocusId) : undefined;
-  const mapLocked = Boolean(selectedProvinceId || visualFocusId);
+  const selectedProvince = selectedProvinceId ? PROVINCE_BY_ID.get(selectedProvinceId) : undefined;
+  const mapLocked = Boolean(selectedProvinceId);
   const atlasCategories = useMemo(() => Object.keys(CATEGORY_COLORS) as TeaCategory[], []);
 
-  const focusTerrain = useMemo(() => {
-    if (!selectedProjected || !focusPath || !focusProjection || !selectedProvince) {
-      return {
-        bands: [] as ReturnType<typeof buildFocusTerrainDecor>["bands"],
-        clipPath: "",
-        seal: undefined as SealAnchor | undefined,
-      };
-    }
-    const bounds = focusPath.bounds(selectedProjected.feature) as [[number, number], [number, number]];
-    const center = focusPath.centroid(selectedProjected.feature) as [number, number];
-    const centerPoint = Number.isFinite(center[0]) ? center : undefined;
-    const mid: [number, number] = centerPoint ?? [(bounds[0][0] + bounds[1][0]) / 2, (bounds[0][1] + bounds[1][1]) / 2];
+  const focusTerrainBands = useMemo(() => {
+    if (!selectedProjected || !selectedProvince) return [] as ReturnType<typeof buildFocusTerrainDecor>["bands"];
+    const mid = selectedProjected.center
+      ?? [
+        (selectedProjected.bounds[0][0] + selectedProjected.bounds[1][0]) / 2,
+        (selectedProjected.bounds[0][1] + selectedProjected.bounds[1][1]) / 2,
+      ] as [number, number];
     const peaks = projectedRegionNodes.map((node) => ({
       x: node.x,
       y: node.y,
       weight: Math.min(1.2, 0.6 + node.region.teaIds.length * 0.06),
     }));
-    const decor = buildFocusTerrainDecor(bounds, mid, selectedProvince.id, peaks);
-    return {
-      bands: decor.bands,
-      clipPath: focusPath(selectedProjected.feature) ?? "",
-      seal: findSealAnchor(selectedProjected.feature, focusProjection, focusPath, centerPoint),
-    };
-  }, [focusPath, focusProjection, projectedRegionNodes, selectedProjected, selectedProvince]);
+    return buildFocusTerrainDecor(selectedProjected.bounds, mid, selectedProvince.id, peaks).bands;
+  }, [projectedRegionNodes, selectedProjected, selectedProvince]);
 
   const handleFocusedMapClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest(".region-label-button")) return;
+    if (!selectedProvinceId || !nationalFocusTransform) return;
     if (activeRegionId) {
       onReturnProvince();
       return;
     }
-    const stage = focusStageRef.current;
-    if (!stage) return;
-    const rect = stage.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width * FOCUS_WIDTH;
-    const y = (event.clientY - rect.top) / rect.height * FOCUS_HEIGHT;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const rect = viewport.getBoundingClientRect();
+    const screenX = event.clientX - rect.left;
+    const screenY = event.clientY - rect.top;
+    const x = (screenX - nationalFocusTransform.x) / nationalFocusTransform.scale;
+    const y = (screenY - nationalFocusTransform.y) / nationalFocusTransform.scale;
+    const hitR = 18 / nationalFocusTransform.scale;
 
     let nearestDot: { item: ProjectedRegion; distance: number } | undefined;
     let nearestLabel: { item: ProjectedRegion; distance: number } | undefined;
@@ -373,7 +351,7 @@ export function ChinaTeaMap({
         if (!nearestLabel || labelDist < nearestLabel.distance) nearestLabel = { item, distance: labelDist };
       }
     }
-    if (nearestDot && nearestDot.distance <= 16) onRegionSelect(nearestDot.item.region);
+    if (nearestDot && nearestDot.distance <= hitR) onRegionSelect(nearestDot.item.region);
     else if (nearestLabel) onRegionSelect(nearestLabel.item.region);
     else onReturnNational();
   };
@@ -390,8 +368,10 @@ export function ChinaTeaMap({
 
   return (
     <div
-      className={`china-map-viewport ${visualFocusId ? "is-focused" : "is-roaming"} ${nationalFiltered ? "is-filtered" : ""} ${mapRevealed ? "is-revealed" : ""} ${introFillActive ? "is-intro-fill" : ""} ${panelOpen ? "is-panel-open" : ""}`}
+      ref={viewportRef}
+      className={`china-map-viewport ${selectedProvinceId ? "is-focused" : "is-roaming"} ${nationalFiltered ? "is-filtered" : ""} ${mapRevealed ? "is-revealed" : ""} ${introFillActive ? "is-intro-fill" : ""} ${panelOpen ? "is-panel-open" : ""}`}
       data-category={categoryKey}
+      onClick={selectedProvinceId ? handleFocusedMapClick : undefined}
       onPointerDown={(event) => {
         if (mapLocked || event.button !== 0) return;
         cancelIntroDrift();
@@ -410,7 +390,6 @@ export function ChinaTeaMap({
           if (!event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.setPointerCapture(event.pointerId);
         }
         setPanX(nextPan);
-        // 仅平移，不再做屏幕中心省份高亮
       }}
       onPointerUp={(event) => {
         if (pointerState.current?.pointerId !== event.pointerId) return;
@@ -427,7 +406,7 @@ export function ChinaTeaMap({
     >
       <div className="map-paper-surface" aria-hidden="true" />
       <ChinoiserieDecor />
-      {!visualFocusId ? (
+      {!selectedProvinceId ? (
         <>
           <div className={`map-edge-fade map-edge-fade-left ${atLeftEdge ? "is-visible" : ""}`} aria-hidden="true" />
           <div className={`map-edge-fade map-edge-fade-right ${atRightEdge ? "is-visible" : ""}`} aria-hidden="true" />
@@ -436,7 +415,7 @@ export function ChinaTeaMap({
 
       <motion.div
         key="national-map"
-        className={`national-map-world ${visualFocusId ? "is-zooming-focus" : ""}`}
+        className={`national-map-world ${selectedProvinceId ? "is-zooming-focus" : ""}`}
         initial={reduceMotion ? false : { opacity: 0, x: panX + introOffset, y: 0, scale: 1 }}
         animate={
           nationalFocusTransform
@@ -444,13 +423,13 @@ export function ChinaTeaMap({
                 x: nationalFocusTransform.x,
                 y: nationalFocusTransform.y,
                 scale: nationalFocusTransform.scale,
-                opacity: nationalMapOpacity,
+                opacity: 1,
               }
             : {
                 x: panX + introOffset,
                 y: panelOpen ? -116 : 0,
                 scale: 1,
-                opacity: nationalMapOpacity,
+                opacity: 1,
               }
         }
         transition={{
@@ -466,13 +445,9 @@ export function ChinaTeaMap({
             duration: reduceMotion ? 0 : nationalFocusTransform ? 0.48 : 0.42,
             ease: [0.22, 1, 0.36, 1],
           },
-          opacity: {
-            duration: reduceMotion ? 0 : 0.18,
-            delay: 0,
-            ease: [0.22, 1, 0.36, 1],
-          },
+          opacity: { duration: 0 },
         }}
-        style={{ transformOrigin: "0 0", pointerEvents: mapLocked ? "none" : "auto" }}
+        style={{ transformOrigin: "0 0", pointerEvents: selectedProvinceId ? "none" : "auto" }}
       >
         <svg className="national-map-svg" viewBox={`0 0 ${NATIONAL_WIDTH} ${NATIONAL_HEIGHT}`} role="img" aria-label="中国茶叶省份地图">
           <MapPaintDefs categories={atlasCategories} scope="national" />
@@ -497,15 +472,15 @@ export function ChinaTeaMap({
                   const hasTea = Boolean(province?.teaIds.length);
                   const matches = province ? matchCountByProvince.get(province.id) ?? 0 : 0;
                   const isMatch = !nationalFiltered || matches > 0;
-                  const isFocusTarget = Boolean(visualFocusId && province?.id === visualFocusId);
+                  const isFocusTarget = Boolean(selectedProvinceId && province?.id === selectedProvinceId);
                   const fill = provinceFill(province, matches, "national");
-                  const contours = hasTea && item.center
+                  const contours = hasTea && item.center && !selectedProvinceId
                     ? buildContourPaths(item.bounds, item.center, province!.id, "national")
                     : [];
                   return (
                     <g
                       key={String(item.feature.properties.adcode)}
-                      className={`province-shape-group ${visualFocusId ? (isFocusTarget ? "is-focus-target" : "is-focus-dimmed") : ""}`}
+                      className={`province-shape-group ${selectedProvinceId ? (isFocusTarget ? "is-focus-target" : "is-focus-dimmed") : ""}`}
                     >
                       <path
                         d={item.path}
@@ -531,7 +506,7 @@ export function ChinaTeaMap({
                 })}
               </g>
 
-          {!visualFocusId ? (
+          {!selectedProvinceId ? (
             <g className="province-hit-shapes">
               {projected.map((item) => {
                 const province = item.province;
@@ -559,24 +534,28 @@ export function ChinaTeaMap({
             </g>
           ) : null}
 
+              {selectedProvinceId && focusTerrainBands.length ? (
+                <g className="focus-terrain-decor" clipPath={`url(#national-clip-${selectedProvinceId})`} aria-hidden="true">
+                  {focusTerrainBands.map((band, i) => (
+                    <path key={`band-${i}`} d={band.d} className={`terrain-band is-level-${band.level}`} />
+                  ))}
+                </g>
+              ) : null}
+
               <g className="province-seals" clipPath="url(#national-land-clip)" aria-hidden="true">
                 {projected.map((item) => {
                   const province = item.province;
                   if (!province?.teaIds.length || !item.seal) return null;
                   const matches = matchCountByProvince.get(province.id) ?? 0;
                   if (nationalFiltered && matches === 0) return null;
-              const isFocusTarget = province.id === visualFocusId;
-              return (
-                <g
-                  key={`seal-${province.id}`}
-                  clipPath={`url(#national-clip-${province.id})`}
-                  style={{ opacity: visualFocusId && !isFocusTarget ? 0.12 : 1 }}
-                >
+                  if (selectedProvinceId && province.id !== selectedProvinceId) return null;
+                  return (
+                    <g key={`seal-${province.id}`} clipPath={`url(#national-clip-${province.id})`}>
                       <text
                         x={item.seal.x}
                         y={item.seal.y}
-                        className="province-seal"
-                        style={{ fontSize: item.seal.fontSize }}
+                        className={`province-seal ${selectedProvinceId ? "is-focus-seal" : ""}`}
+                        style={{ fontSize: selectedProvinceId ? Math.max(item.seal.fontSize, 28) : item.seal.fontSize }}
                       >
                         {province.shortName}
                       </text>
@@ -584,146 +563,73 @@ export function ChinaTeaMap({
                   );
                 })}
               </g>
-        </svg>
-      </motion.div>
 
-      <AnimatePresence initial={false}>
-        {selectedProvince && focusProjection ? (
-          <motion.div
-            key={`focus-${selectedProvince.id}`}
-            ref={focusStageRef}
-            className="focused-map-stage"
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.99 }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              transition: { duration: reduceMotion ? 0 : 0.3, delay: reduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] },
-            }}
-            exit={
-              reduceMotion
-                ? undefined
-                : {
-                    opacity: 0,
-                    scale: 1.01,
-                    transition: { duration: 0.2, delay: 0, ease: [0.4, 0, 0.2, 1] },
-                  }
-            }
-            onClick={handleFocusedMapClick}
-          >
-            <svg className="focused-map-svg" viewBox={`0 0 ${FOCUS_WIDTH} ${FOCUS_HEIGHT}`} role="img" aria-label={`${selectedProvince.name}茶区地图`}>
-              <MapPaintDefs categories={atlasCategories} scope="focus" />
-              <defs>
-                <clipPath id={`focus-clip-${selectedProvince.id}`}>
-                  <path d={focusTerrain.clipPath} />
-                </clipPath>
-                <clipPath id="focus-land-clip">
-                  {focusedProvincePaths.map((item) => (
-                    <path key={`fland-${String(item.feature.properties.adcode)}`} d={item.path} />
-                  ))}
-                </clipPath>
-              </defs>
-              {/* 邻省统一灰米色：有茶/无茶同色，只突出选中省 */}
-              <g className="focused-context-shapes" clipPath="url(#focus-land-clip)">
-                {focusedProvincePaths.map((item) => {
-                  const isSelected = item.province?.id === visualFocusId;
-                  if (isSelected) return null;
-                  return (
-                    <path
-                      key={String(item.feature.properties.adcode)}
-                      d={item.path}
-                      className="is-context"
+              {selectedProvinceId ? (
+                <g className={`region-leader-layer ${activeRegionId ? "has-selection" : ""}`} aria-hidden="true">
+                  {projectedRegionNodes.map((item) => item.showLine ? (
+                    <line
+                      key={`leader-${item.region.id}`}
+                      className={item.region.id === activeRegionId ? "is-active" : ""}
+                      x1={item.x}
+                      y1={item.y}
+                      x2={item.lineEndX}
+                      y2={item.lineEndY}
                     />
-                  );
-                })}
-                {focusedProvincePaths.map((item) => {
-                  const isSelected = item.province?.id === visualFocusId;
-                  if (!isSelected) return null;
-                  const category = selectedProvince.representativeCategory;
-                  const fill = category ? `url(#focus-atlas-${CATEGORY_ID[category]})` : undefined;
-                  return (
-                    <path
-                      key={`sel-${String(item.feature.properties.adcode)}`}
-                      d={item.path}
-                      className="is-selected"
-                      style={{ fill } as React.CSSProperties}
-                    />
-                  );
-                })}
-              </g>
-              <g className="focus-terrain-decor" clipPath={`url(#focus-clip-${selectedProvince.id})`} aria-hidden="true">
-                {focusTerrain.bands.map((band, i) => (
-                  <path key={`band-${i}`} d={band.d} className={`terrain-band is-level-${band.level}`} />
-                ))}
-              </g>
-              {focusTerrain.seal ? (
-                <g clipPath={`url(#focus-clip-${selectedProvince.id})`}>
-                  <text
-                    className="focus-province-watermark"
-                    x={focusTerrain.seal.x}
-                    y={focusTerrain.seal.y}
-                    style={{ fontSize: Math.max(48, focusTerrain.seal.fontSize * 1.2) }}
-                    aria-hidden="true"
-                  >
-                    {selectedProvince.shortName}
-                  </text>
+                  ) : null)}
                 </g>
               ) : null}
-              <g className={`region-leader-layer ${activeRegionId ? "has-selection" : ""}`} aria-hidden="true">
-                {projectedRegionNodes.map((item) => item.showLine ? (
-                  <line
-                    key={`leader-${item.region.id}`}
-                    className={item.region.id === activeRegionId ? "is-active" : ""}
-                    x1={item.x}
-                    y1={item.y}
-                    x2={item.lineEndX}
-                    y2={item.lineEndY}
-                  />
-                ) : null)}
-              </g>
             </svg>
 
-            <div className={`province-region-layer ${activeRegionId ? "has-selection" : ""}`} aria-label={`${selectedProvince.name}省内茶产区`}>
-              {projectedRegionNodes.map((item) => {
-                const nodeMatches = item.region.teaIds.filter((id) => matchingTeaIdSet.has(id)).length;
-                const active = item.region.id === activeRegionId;
-                const muted = Boolean(activeRegionId && !active) || (nonProvinceFilterActive && nodeMatches === 0);
-                return (
-                  <div key={item.region.id} className={`region-node ${active ? "is-active" : ""} ${muted ? "is-muted" : ""}`}>
-                    <span
-                      className="region-geo-dot"
-                      aria-hidden="true"
-                      style={{ left: `${item.x / FOCUS_WIDTH * 100}%`, top: `${item.y / FOCUS_HEIGHT * 100}%` }}
-                    />
-                    <button
-                      className="region-label-button"
-                      type="button"
-                      style={{
-                        left: `${item.labelX / FOCUS_WIDTH * 100}%`,
-                        top: `${item.labelY / FOCUS_HEIGHT * 100}%`,
-                        width: item.labelWidth,
-                        minHeight: item.labelHeight,
-                        alignItems: item.labelAlign === "left" ? "flex-start" : "flex-end",
-                        textAlign: item.labelAlign,
-                      }}
-                      aria-label={`查看${item.region.name}产区，${nodeMatches}款符合条件的茶`}
-                      aria-pressed={active}
-                      disabled={!activeRegionId && nonProvinceFilterActive && nodeMatches === 0}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        if (activeRegionId) onReturnProvince();
-                        else onRegionSelect(item.region);
-                      }}
-                    >
-                      <strong>{item.region.name}</strong>
-                      {item.region.sublabel ? <small>{item.region.sublabel}</small> : null}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+            {selectedProvince && regionLabelsReady && serifFontReady ? (
+              <div
+                className={`province-region-layer is-on-national ${activeRegionId ? "has-selection" : ""}`}
+                aria-label={`${selectedProvince.name}省内茶产区`}
+                style={{
+                  width: NATIONAL_WIDTH,
+                  height: NATIONAL_HEIGHT,
+                  ["--map-focus-scale" as string]: String(focusScale),
+                }}
+              >
+                {projectedRegionNodes.map((item) => {
+                  const nodeMatches = item.region.teaIds.filter((id) => matchingTeaIdSet.has(id)).length;
+                  const active = item.region.id === activeRegionId;
+                  const muted = Boolean(activeRegionId && !active) || (nonProvinceFilterActive && nodeMatches === 0);
+                  return (
+                    <div key={item.region.id} className={`region-node ${active ? "is-active" : ""} ${muted ? "is-muted" : ""}`}>
+                      <span
+                        className="region-geo-dot"
+                        aria-hidden="true"
+                        style={{ left: item.x, top: item.y }}
+                      />
+                      <button
+                        className="region-label-button"
+                        type="button"
+                        style={{
+                          left: item.labelX,
+                          top: item.labelY,
+                          width: item.labelWidth / focusScale,
+                          minHeight: item.labelHeight / focusScale,
+                          alignItems: item.labelAlign === "left" ? "flex-start" : "flex-end",
+                          textAlign: item.labelAlign,
+                        }}
+                        aria-label={`查看${item.region.name}产区，${nodeMatches}款符合条件的茶`}
+                        aria-pressed={active}
+                        disabled={!activeRegionId && nonProvinceFilterActive && nodeMatches === 0}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          if (activeRegionId) onReturnProvince();
+                          else onRegionSelect(item.region);
+                        }}
+                      >
+                        <strong>{item.region.name}</strong>
+                        {item.showSublabel && item.region.sublabel ? <small>{item.region.sublabel}</small> : null}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
+      </motion.div>
     </div>
   );
 }

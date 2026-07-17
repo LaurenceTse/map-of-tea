@@ -274,41 +274,51 @@ export function ChinaTeaMap({
   const projectedRegionNodes = useMemo(() => {
     if (!nationalProjection || !selectedProjected || !nationalFocusTransform) return [];
     void serifFontReady;
-    // 不过滤 geoContains：边界附近产区也必须显示示意点（否则四川峨眉等会丢点）
+    // 边界产区也显示；茶名兜底，避免副标题为空
     const raw = regionNodes.flatMap((region) => {
       const point = nationalProjection(region.center);
-      return point ? [{ region, x: point[0], y: point[1] }] : [];
+      if (!point) return [];
+      const teaName = region.sublabel
+        || (region.teaIds[0] ? TEA_BY_ID.get(region.teaIds[0])?.name : "")
+        || "";
+      return [{
+        region: teaName && teaName !== region.sublabel ? { ...region, sublabel: teaName } : region,
+        x: point[0],
+        y: point[1],
+      }];
     });
     if (!raw.length) return [];
 
+    // zoom 可视带 ∩ 省界外扩：文字不得飘出聚焦浮层
     const screenBand = {
-      left: 16,
-      right: VIEWPORT_WIDTH - 16,
-      top: 86,
-      bottom: 418,
+      left: 18,
+      right: VIEWPORT_WIDTH - 18,
+      top: 88,
+      bottom: 405,
     };
     const screenBounds = screenBandToPlaceBounds(nationalFocusTransform, screenBand);
-    const xs = raw.map((node) => node.x);
-    const ys = raw.map((node) => node.y);
-    // 标注框必须包住示意点上方，禁止把文字拽到远离点的屏幕中带
+    const [[bx0, by0], [bx1, by1]] = selectedProjected.bounds;
+    const pad = 18;
     const placeBounds = {
-      minX: screenBounds.minX,
-      maxX: screenBounds.maxX,
-      minY: screenBounds.minY,
-      maxY: Math.min(
-        screenBounds.maxY,
-        Math.max(...ys) + 24,
-      ),
+      minX: Math.max(screenBounds.minX, bx0 - pad),
+      maxX: Math.min(screenBounds.maxX, bx1 + pad),
+      minY: Math.max(screenBounds.minY, by0 - pad),
+      maxY: Math.min(screenBounds.maxY, by1 + pad),
     };
-    // 保证点上方至少有一段可标空间
-    const minLabelCeiling = Math.min(...ys) - 8;
-    if (placeBounds.maxY < minLabelCeiling) placeBounds.maxY = Math.min(screenBounds.maxY, minLabelCeiling + 96);
+    // 相交过窄时退回纯屏幕带，避免 limits 倒置
+    if (placeBounds.minX >= placeBounds.maxX - 8 || placeBounds.minY >= placeBounds.maxY - 8) {
+      placeBounds.minX = screenBounds.minX;
+      placeBounds.maxX = screenBounds.maxX;
+      placeBounds.minY = screenBounds.minY;
+      placeBounds.maxY = screenBounds.maxY;
+    }
 
-    const maxLabelWidth = Math.max(56, Math.min(
-      (screenBand.right - screenBand.left) * 0.42 / nationalFocusTransform.scale,
-      (placeBounds.maxX - placeBounds.minX) * 0.48,
+    const maxLabelWidth = Math.max(64, Math.min(
+      120 / nationalFocusTransform.scale,
+      (placeBounds.maxX - placeBounds.minX) * 0.4,
     ));
-    const minDotGap = Math.max(12, 14 / nationalFocusTransform.scale);
+    // 蒙顶山/雅安等近邻：按标签半宽推开示意点
+    const minDotGap = Math.max(24, 28 / nationalFocusTransform.scale);
 
     return layoutFocusRegionLabels(
       raw,

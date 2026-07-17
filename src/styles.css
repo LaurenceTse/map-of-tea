@@ -263,11 +263,11 @@ html.is-wechat .brand-lockup h1 {
 
 /* —— 单层聚焦：产区标注挂在全国图坐标系内，与 zoom 同步 —— */
 .region-leader-layer line {
-  stroke: rgba(58, 78, 58, .28); stroke-width: .55; vector-effect: non-scaling-stroke;
+  stroke: rgba(58, 78, 58, .42); stroke-width: .7; vector-effect: non-scaling-stroke;
   transition: opacity 220ms ease, stroke 220ms ease;
 }
-.region-leader-layer.has-selection line:not(.is-active) { opacity: .08; }
-.region-leader-layer line.is-active { stroke: rgba(42, 62, 44, .55); stroke-width: .85; }
+.region-leader-layer.has-selection line:not(.is-active) { opacity: .1; }
+.region-leader-layer line.is-active { stroke: rgba(42, 62, 44, .62); stroke-width: .95; }
 .province-region-layer { position: absolute; inset: 0; pointer-events: none; }
 .province-region-layer.is-on-national {
   inset: auto; left: 0; top: 0; z-index: 4;
@@ -308,19 +308,16 @@ html.is-wechat .brand-lockup h1 {
 }
 .region-label-button strong {
   max-width: none; overflow: visible; font-family: var(--serif);
-  font-size: calc(13px / var(--map-focus-scale, 1)); font-weight: 700;
-  line-height: 1.15; letter-spacing: .04em; white-space: nowrap; color: #2a3828;
+  font-size: calc(12.5px / var(--map-focus-scale, 1)); font-weight: 700;
+  line-height: 1.15; letter-spacing: .03em; white-space: nowrap; color: #2a3828;
 }
-html.is-wechat .region-label-button strong {
-  -webkit-text-stroke: 0.18px currentColor;
-  paint-order: stroke fill;
-}
+/* 不用 text-stroke：叠字时会在微信里出现「蒙雅安」重影 */
 .region-label-button small {
-  max-width: none; overflow: visible; color: rgba(74, 88, 68, .72); font-family: var(--serif);
+  max-width: none; overflow: visible; color: rgba(74, 88, 68, .78); font-family: var(--serif);
   font-size: calc(9px / var(--map-focus-scale, 1)); font-weight: 600;
   line-height: 1.2; letter-spacing: .02em; white-space: nowrap;
 }
-.province-seal.is-focus-seal { fill: rgba(42, 36, 28, .12); }
+.province-seal.is-focus-seal { fill: rgba(42, 36, 28, .07); }
 .region-node.is-active .region-label-button {
   background: transparent; padding: 0;
 }

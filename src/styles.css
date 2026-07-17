@@ -39,7 +39,11 @@
 }
 
 * { box-sizing: border-box; }
-html, body, #root { width: 100%; min-width: 320px; height: 100%; margin: 0; overflow: hidden; }
+html, body, #root {
+  width: 100%; min-width: 320px; height: 100%; margin: 0; overflow: hidden;
+  /* 与列表同色，全面屏底栏不露异色缝 */
+  background: #fcf8f2;
+}
 body {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -50,37 +54,31 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2
 
 .experience-shell {
   width: 100%; height: 100dvh; display: grid; place-items: center;
-  padding:
-    env(safe-area-inset-top, 0px)
-    env(safe-area-inset-right, 0px)
-    env(safe-area-inset-bottom, 0px)
-    env(safe-area-inset-left, 0px);
-  background:
-    radial-gradient(ellipse at 12% 18%, rgba(200, 170, 130, .22), transparent 34%),
-    radial-gradient(ellipse at 88% 78%, rgba(160, 140, 110, .16), transparent 36%),
-    linear-gradient(165deg, #e6ddd0 0%, #ddd4c4 48%, #d6cdbd 100%);
+  /* 不在外壳抠安全区：避免列表下方出现另一条底色 */
+  padding: 0;
+  background: #fcf8f2;
 }
 
 .app-frame {
   position: relative;
   width: min(100vw, 390px);
-  height: min(
-    calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)),
-    844px
-  );
+  height: min(100dvh, 844px);
   overflow: hidden;
-  background: var(--paper); isolation: isolate;
+  background: var(--paper);
+  isolation: isolate;
 }
-
-/* 微信 WebView 有时 safe-area 为 0，给全面屏底栏留出最小避让 */
-html.is-wechat .experience-shell {
-  padding-bottom: max(env(safe-area-inset-bottom, 0px), 20px);
+.app-frame.has-sheet {
+  background: #fcf8f2;
 }
-html.is-wechat .app-frame {
-  height: min(
-    calc(100dvh - env(safe-area-inset-top, 0px) - max(env(safe-area-inset-bottom, 0px), 20px)),
-    844px
-  );
+/* 全面屏 Home 指示条区域继续铺列表同色，视觉连成一块 */
+.app-frame.has-sheet::after {
+  content: "";
+  position: absolute;
+  z-index: 19;
+  left: 0; right: 0; bottom: 0;
+  height: max(env(safe-area-inset-bottom, 0px), 16px);
+  background: #fcf8f2;
+  pointer-events: none;
 }
 
 /* —— Header：古典标题 × 现代 UI —— */
@@ -103,7 +101,7 @@ html.is-wechat .app-frame {
   white-space: nowrap;
 }
 html.is-wechat .brand-lockup h1 {
-  -webkit-text-stroke: 0.35px currentColor;
+  -webkit-text-stroke: 0.22px currentColor;
   paint-order: stroke fill;
 }
 .brand-lockup p {
@@ -130,7 +128,10 @@ html.is-wechat .brand-lockup h1 {
 /* —— 纸感地图底 —— */
 .china-map-viewport {
   position: absolute; inset: 0; overflow: hidden;
-  background: linear-gradient(180deg, #f5efe4 0%, #efe6d6 42%, #e8dcc8 100%);
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(200, 170, 130, .18), transparent 34%),
+    radial-gradient(ellipse at 88% 78%, rgba(160, 140, 110, .12), transparent 36%),
+    linear-gradient(180deg, #f5efe4 0%, #efe6d6 42%, #e8dcc8 100%);
   touch-action: none;
 }
 .map-paper-surface {
@@ -310,7 +311,7 @@ html.is-wechat .brand-lockup h1 {
   line-height: 1.15; letter-spacing: .04em; white-space: nowrap; color: #2a3828;
 }
 html.is-wechat .region-label-button strong {
-  -webkit-text-stroke: 0.28px currentColor;
+  -webkit-text-stroke: 0.18px currentColor;
   paint-order: stroke fill;
 }
 .region-label-button small {
@@ -331,12 +332,12 @@ html.is-wechat .region-label-button strong {
 .bottom-sheet {
   position: absolute; z-index: 20; left: 0; right: 0; bottom: 0;
   border: 1px solid rgba(58, 46, 34, .1); border-bottom: 0; border-radius: 22px 22px 0 0;
-  color: var(--ink); background: rgba(252, 248, 242, .985); box-shadow: var(--shadow);
+  color: var(--ink);
+  background: #fcf8f2;
+  box-shadow: var(--shadow);
   backdrop-filter: blur(16px); overflow: hidden;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-html.is-wechat .bottom-sheet {
-  padding-bottom: max(env(safe-area-inset-bottom, 0px), 18px);
+  /* 内容避让 Home 条，底色与面板一体，不另开一条「安全区」 */
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
 }
 .sheet-grabber { position: absolute; z-index: 2; top: 0; left: 50%; width: 48px; height: 32px; border: 0; background: transparent; transform: translateX(-50%); cursor: pointer; pointer-events: auto; }
 .sheet-grabber::after { content: ""; position: absolute; top: 13px; left: 9px; width: 30px; height: 3px; border-radius: 3px; background: rgba(90, 74, 58, 0.2); }
@@ -426,7 +427,7 @@ html.is-wechat .results-title {
 .explorer-list-wrap, .explorer-detail {
   position: absolute; inset: 0; display: flex; flex-direction: column;
 }
-.explorer-detail { z-index: 2; background: rgba(252, 248, 242, .985); }
+.explorer-detail { z-index: 2; background: #fcf8f2; }
 .explorer-list-wrap .results-list,
 .explorer-detail .detail-scroll {
   height: 100%;
@@ -470,7 +471,7 @@ html.is-wechat .results-title {
 .results-header .icon-button { flex: 0 0 44px; }
 .results-list {
   position: relative; height: calc(100% - 78px); overflow-y: auto; overscroll-behavior: contain;
-  scroll-padding-top: 8px; padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  scroll-padding-top: 8px; padding-bottom: 18px;
 }
 .tea-row { position: relative; margin: 0 12px; border-bottom: 1px solid rgba(58, 46, 34, .1); border-radius: 0; }
 .tea-row:last-child { border-bottom: 0; }

@@ -6,7 +6,7 @@ import { PROVINCE_REGION_NODES } from "../data/provinceRegions";
 import type { ChinaGeoJSON, Filters, ProvinceRegionNode, RegionNode, TeaCategory } from "../types";
 import { ChinoiserieDecor } from "./ChinoiserieDecor";
 import { buildContourPaths, buildFocusTerrainDecor } from "./mapTerrain";
-import { clampLabelsToScreenBand, layoutRegionLabels, type ProjectedRegion } from "./regionLabelLayout";
+import { finalizeFocusLabels, layoutRegionLabels, screenBandToPlaceBounds, type ProjectedRegion } from "./regionLabelLayout";
 import { findSealAnchor, type SealAnchor } from "./sealLayout";
 
 const NATIONAL_WIDTH = 1180;
@@ -280,23 +280,30 @@ export function ChinaTeaMap({
       const point = nationalProjection(region.center);
       return point ? [{ region, x: point[0], y: point[1] }] : [];
     });
-    const maxLabelWidth = Math.max(56, (VIEWPORT_WIDTH * 0.4) / nationalFocusTransform.scale);
+    // 标题下 / 列表上的可视带；布局阶段即硬约束，避免事后夹紧压到示意点
+    const screenBand = {
+      left: 20,
+      right: VIEWPORT_WIDTH - 20,
+      top: 84,
+      bottom: 400,
+    };
+    const placeBounds = screenBandToPlaceBounds(nationalFocusTransform, screenBand);
+    const maxLabelWidth = Math.max(52, Math.min(
+      (screenBand.right - screenBand.left) * 0.36 / nationalFocusTransform.scale,
+      (placeBounds.maxX - placeBounds.minX) * 0.42,
+    ));
+    const frame = { width: NATIONAL_WIDTH, height: NATIONAL_HEIGHT };
+    // 聚焦只显示产区名，副标题茶名改由列表承载，大幅降低撞点与出屏
     const laidOut = layoutRegionLabels(
       raw,
       selectedProjected.feature,
       nationalProjection,
       selectedProjected.bounds,
-      true,
-      { width: NATIONAL_WIDTH, height: NATIONAL_HEIGHT },
-      { maxLabelWidth },
+      false,
+      frame,
+      { maxLabelWidth, placeBounds },
     );
-    // 夹进标题下、浮层上的可视带，避免标注飞出左右屏外
-    return clampLabelsToScreenBand(laidOut, nationalFocusTransform, {
-      left: 16,
-      right: VIEWPORT_WIDTH - 16,
-      top: 78,
-      bottom: 390,
-    });
+    return finalizeFocusLabels(laidOut, raw, nationalFocusTransform, screenBand, frame);
   }, [nationalFocusTransform, nationalProjection, regionNodes, selectedProjected, serifFontReady]);
 
   const selectedProvince = selectedProvinceId ? PROVINCE_BY_ID.get(selectedProvinceId) : undefined;
